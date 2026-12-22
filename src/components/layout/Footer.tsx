@@ -6,9 +6,9 @@ export function Footer() {
     <footer className="border-t border-cream-200 bg-cream-100 text-navy-800">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center">
-          <div className="mb-4 h-28 w-28 overflow-hidden rounded-2xl border border-gold-400/60 bg-white p-1.5 shadow-md">
+          <div className="mb-4 h-28 w-28 overflow-hidden rounded-2xl border-2 border-gold-500/60 bg-[#0B1938] p-1 shadow-md">
             <img
-              src="/images/logo-light.jpg"
+              src="/images/logo.jpg"
               alt="Saz Enterprises by Phoenix"
               className="h-full w-full rounded-xl object-contain"
             />

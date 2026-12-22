@@ -239,9 +239,9 @@ export default async function HomePage() {
       <section className="border-t border-cream-200 bg-white py-16">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="flex justify-center lg:col-span-4">
-            <div className="h-56 w-56 overflow-hidden rounded-3xl border border-gold-400/50 bg-white p-2 shadow-xl transition-transform duration-500 hover:scale-105">
+            <div className="h-56 w-56 overflow-hidden rounded-3xl border-2 border-gold-500/60 bg-[#0B1938] p-1.5 shadow-xl transition-transform duration-500 hover:scale-105">
               <img
-                src="/images/logo-light.jpg"
+                src="/images/logo.jpg"
                 alt="Saz Enterprises Crest"
                 className="h-full w-full rounded-2xl object-contain"
               />
