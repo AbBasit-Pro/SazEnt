@@ -653,7 +653,7 @@ export default function AdminDashboardPage() {
                         <img
                           src={c.image}
                           alt={c.name}
-                          className="h-12 w-12 rounded-xl object-cover"
+                          className="h-12 w-12 rounded-xl border border-cream-200 object-cover bg-cream-50"
                         />
                         <div>
                           <p className="font-display font-bold text-navy-900">
@@ -662,12 +662,50 @@ export default function AdminDashboardPage() {
                           <p className="text-xs text-navy-800/60">/{c.slug}</p>
                         </div>
                       </div>
-                      <button
-                        onClick={() => handleDeleteCategory(c.id)}
-                        className="rounded-lg border border-cream-200 p-2 text-rose-600 hover:bg-rose-50"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                      <div className="flex items-center gap-2">
+                        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gold-400/60 bg-cream-50 px-3 py-1.5 text-xs font-semibold text-navy-900 transition hover:bg-cream-100">
+                          <ImagePlus className="h-3.5 w-3.5 text-gold-600" />
+                          <span>Change Image</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={async (e) => {
+                              const f = e.target.files?.[0];
+                              if (!f) return;
+                              const formData = new FormData();
+                              formData.append("file", f);
+                              const upRes = await fetch("/api/upload", {
+                                method: "POST",
+                                body: formData,
+                              });
+                              const upData = await upRes.json();
+                              if (!upRes.ok) {
+                                showToast(upData.error || "Upload failed", "error");
+                                return;
+                              }
+                              const patchRes = await fetch(`/api/categories/${c.id}`, {
+                                method: "PATCH",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ image: upData.url }),
+                              });
+                              if (patchRes.ok) {
+                                showToast(`${c.name} image updated!`);
+                                loadAll();
+                              } else {
+                                showToast("Failed to update category image", "error");
+                              }
+                            }}
+                            className="hidden"
+                          />
+                        </label>
+                        <button
+                          onClick={() => handleDeleteCategory(c.id)}
+                          className="rounded-lg border border-cream-200 p-2 text-rose-600 hover:bg-rose-50"
+                          title="Delete Category"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>

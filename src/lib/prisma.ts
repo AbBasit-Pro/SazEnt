@@ -1,6 +1,9 @@
+import dns from "dns";
 import { PrismaClient } from "@prisma/client";
 import { PrismaNeon } from "@prisma/adapter-neon";
 import { neonConfig } from "@neondatabase/serverless";
+
+dns.setDefaultResultOrder("ipv4first");
 
 if (typeof process !== "undefined") {
   process.env.WS_NO_BUFFER_UTIL = "1";

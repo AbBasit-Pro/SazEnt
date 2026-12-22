@@ -53,7 +53,7 @@ export default function RegisterPage() {
         <div className="text-center">
           <div className="mx-auto mb-3 h-16 w-16 overflow-hidden rounded-full border-2 border-gold-500">
             <img
-              src="/images/logo.jpg"
+              src="/images/site-icon.jpg"
               alt="Saz Enterprises"
               className="h-full w-full object-cover"
             />

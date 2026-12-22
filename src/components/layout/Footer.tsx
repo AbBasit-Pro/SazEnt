@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { MapPin, MessageCircle } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 
 export function Footer() {
   return (
     <footer className="border-t border-cream-200 bg-cream-100 text-navy-800">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center">
-          <div className="mb-4 h-24 w-24 overflow-hidden rounded-2xl border border-gold-400/60 bg-white shadow-md">
+          <div className="mb-4 h-28 w-28 overflow-hidden rounded-2xl border border-gold-400/60 bg-white p-1.5 shadow-md">
             <img
-              src="/images/logo.jpg"
+              src="/images/logo-light.jpg"
               alt="Saz Enterprises by Phoenix"
-              className="h-full w-full object-cover"
+              className="h-full w-full rounded-xl object-contain"
             />
           </div>
           <h3 className="font-display text-2xl font-bold text-navy-950">
@@ -47,6 +47,13 @@ export function Footer() {
           </p>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm">
+            <a
+              href="mailto:info@sazenterprises.com"
+              className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-white px-4 py-1.5 font-medium text-navy-900 transition hover:border-gold-500 hover:text-gold-600"
+            >
+              <Mail className="h-4 w-4 text-gold-600" />
+              <span>info@sazenterprises.com</span>
+            </a>
             <a
               href="https://wa.me/923325148507"
               target="_blank"

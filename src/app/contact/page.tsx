@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { MapPin, MessageCircle, Send } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 
 export default function ContactPage() {
@@ -12,10 +12,12 @@ export default function ContactPage() {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
+  const [sentSuccess, setSentSuccess] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSending(true);
+    setSentSuccess(false);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -27,7 +29,8 @@ export default function ContactPage() {
         showToast(data.error || "Please check your fields", "error");
         return;
       }
-      showToast("Message sent! We will reply shortly.");
+      showToast("Message sent to info@sazenterprises.com! We will reply shortly.");
+      setSentSuccess(true);
       setName("");
       setEmail("");
       setPhone("");
@@ -54,22 +57,32 @@ export default function ContactPage() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-5">
-          <div className="rounded-2xl border border-cream-200 bg-navy-900 p-6 text-white">
-            <h2 className="font-display text-xl font-bold text-gold-400">
+          <div className="rounded-3xl border border-cream-200 bg-white p-7 shadow-xs">
+            <h2 className="font-display text-xl font-bold text-navy-950">
               Direct Support
             </h2>
-            <div className="mt-5 space-y-4 text-sm">
+            <p className="mt-1 text-xs text-navy-700">
+              Reach our team directly via email or WhatsApp.
+            </p>
+            <div className="mt-6 space-y-4 text-sm">
+              <a
+                href="mailto:info@sazenterprises.com"
+                className="flex items-center gap-3 font-semibold text-navy-900 transition hover:text-gold-600"
+              >
+                <Mail className="h-5 w-5 text-gold-600" />
+                <span>info@sazenterprises.com</span>
+              </a>
               <a
                 href="https://wa.me/923325148507"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-emerald-300 hover:underline"
+                className="flex items-center gap-3 font-semibold text-emerald-700 hover:underline"
               >
                 <MessageCircle className="h-5 w-5" />
                 <span>WhatsApp: +92 332 5148507</span>
               </a>
-              <div className="flex items-center gap-3 text-cream-200">
-                <MapPin className="h-5 w-5 text-gold-400" />
+              <div className="flex items-center gap-3 text-navy-700">
+                <MapPin className="h-5 w-5 text-gold-600" />
                 <span>Gujranwala, Punjab, Pakistan</span>
               </div>
             </div>
@@ -78,8 +91,17 @@ export default function ContactPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-cream-200 bg-white p-6 shadow-xs lg:col-span-7"
+          className="space-y-4 rounded-3xl border border-cream-200 bg-white p-7 shadow-xs lg:col-span-7"
         >
+          {sentSuccess && (
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800">
+              Your message has been delivered to{" "}
+              <a href="mailto:info@sazenterprises.com" className="font-bold underline">
+                info@sazenterprises.com
+              </a>
+              . Our support team will respond shortly!
+            </div>
+          )}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-navy-900">

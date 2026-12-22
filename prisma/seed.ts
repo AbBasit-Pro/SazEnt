@@ -38,69 +38,72 @@ async function main() {
     },
   });
 
-  // 2. Seed Categories (matching the Saz Enterprises template with real Unsplash photography)
+  // 2. Seed Categories with real product imagery
   const oilsCategory = await prisma.category.upsert({
     where: { slug: "oils" },
-    update: { image: "/images/products/super-oil.jpg" },
+    update: { image: "/images/products/super-oil-real.jpg" },
     create: {
       name: "Oils",
       slug: "oils",
       description:
-        "Cold-pressed, multi-purpose botanical and therapeutic oils crafted for holistic wellness.",
-      image: "/images/products/super-oil.jpg",
+        "15 Herbs & Natural Oils therapeutic blend crafted for hair, skin, and soothing body massage.",
+      image: "/images/products/super-oil-real.jpg",
       sortOrder: 1,
     },
   });
 
   const herbsCategory = await prisma.category.upsert({
     where: { slug: "herbs-vitamins" },
-    update: { image: "/images/products/vitamin-herbs.jpg" },
+    update: { image: "/images/products/vitamin-herbs-front.jpg" },
     create: {
       name: "Herbs & Vitamins",
       slug: "herbs-vitamins",
       description:
-        "100% organic, lab-tested natural vitamin herbs and daily vitality blends.",
-      image: "/images/products/vitamin-herbs.jpg",
+        "100% organic natural vitamin herbs — Amla, Tulsi, Ashwagandha, Shatavari, Giloy & Mint.",
+      image: "/images/products/vitamin-herbs-front.jpg",
       sortOrder: 2,
     },
   });
 
   const artCategory = await prisma.category.upsert({
     where: { slug: "vintage-art" },
-    update: { image: "/images/products/vintage-painting.jpg" },
+    update: { image: "/images/products/vintage-bird-painting.jpg" },
     create: {
       name: "Vintage Art",
       slug: "vintage-art",
       description:
-        "Curated museum-style vintage landscape paintings in antique gold frames.",
-      image: "/images/products/vintage-painting.jpg",
+        "Curated Vintage & Signature Phoenix fine art paintings crafted to elevate timeless interiors.",
+      image: "/images/products/vintage-bird-painting.jpg",
       sortOrder: 3,
     },
   });
 
-  // 3. Seed Products (exact 3 signature products + complementary items)
+  // 3. Seed All Uploaded Products with authentic labels, descriptions & prices
   const products = [
     {
-      name: "Super Oil, All in One",
+      name: "Super Oil, All in One (200 ml)",
       slug: "super-oil-all-in-one",
       shortDescription:
-        "Our signature cold-pressed botanical elixir for hair nourishment, skin radiance, and joint comfort.",
+        "Herbal Oil Blend with 15 Herbs & Natural Oils for Hair, Skin & Soothing Massage (200 ml).",
       description:
-        "Formulated with a proprietary blend of cold-pressed black seed, moringa, rosemary, almond, and pure olive extracts, Super Oil All in One delivers deep nourishment from root to tip. Free from mineral oils, parabens, and synthetic fragrances. Suitable for daily hair massage, glowing skin hydration, and soothing muscle/joint care.",
+        "Formulated by Saz Enterprises (Phoenix) in Gujranwala, Super Oil All in One combines 15 pure botanical extracts & cold-pressed oils: Amla Oil, Coconut Oil, Menthol, Almond Oil, Olive Oil, Chambeli Oil, Sarson Oil, Lavender Oil, Peppermint Oil, Ginger Oil, Sandalwood Oil, Ylang Ylang Oil, Camphor Oil, Tulsi Oil, and Amaltas Oil. Shake well and massage a small amount into hair, scalp, or skin. Leave on for 1–2 hours or overnight for deep nourishment.",
       price: 2450,
       compareAtPrice: 3200,
       sku: "SAZ-OIL-001",
-      stock: 45,
-      image: "/images/products/super-oil.jpg",
-      gallery: ["/images/products/super-oil.jpg", "/images/products/hero-oil.jpg"],
+      stock: 50,
+      image: "/images/products/super-oil-real.jpg",
+      gallery: [
+        "/images/products/super-oil-real.jpg",
+        "/images/products/hero-oil.jpg",
+      ],
       featured: true,
       active: true,
-      badge: "Bestseller",
+      badge: "Bestseller • 200ml",
       highlights: [
-        "100% Cold-Pressed Botanical Formula",
-        "Zero Mineral Oil, Parabens, or Silicones",
-        "Supports Hair Strength, Skin Glow & Joint Relief",
-        "Amber UV-Protected Glass Dropper (100ml)",
+        "15 Herbs & Natural Oils (Amla, Coconut, Almond, Olive, Tulsi & more)",
+        "Triple-Action Formula: Hair Growth, Skin Glow & Relaxing Massage",
+        "100% Free from Mineral Oils & Synthetic Fillers",
+        "200 ml Sealed Bottle — Marketed by Saz Enterprises (Phoenix)",
       ],
       categoryId: oilsCategory.id,
     },
@@ -108,116 +111,119 @@ async function main() {
       name: "100% Organic Natural Vitamin Herbs",
       slug: "100-organic-natural-vitamin-herbs",
       shortDescription:
-        "Pure sun-dried organic moringa, ashwagandha, turmeric, and hibiscus vitamin-rich herbal blend.",
+        "Nature's Goodness for a Healthier Life — Organic blend of Amla, Tulsi, Ashwagandha, Shatavari, Giloy & Mint.",
       description:
-        "Harvested from certified organic farms and gently shade-dried to preserve bio-available vitamins A, C, E, iron, and antioxidants. Ideal for daily herbal infusions, immunity support, natural energy, and holistic vitality without synthetic fillers.",
+        "A premium 100% organic blend of natural herbs rich in essential vitamins, minerals, and antioxidants to support immunity, energy, digestion, healthy skin & hair, and overall well-being. Ingredients: Amla, Tulsi, Ashwagandha, Shatavari, Giloy, Mint, and complementary natural herbs. How to use: Take 1–2 tsp powder, mix in a glass of water or juice, and consume 1–2 times daily.",
       price: 1950,
       compareAtPrice: 2500,
       sku: "SAZ-HRB-001",
       stock: 60,
-      image: "/images/products/vitamin-herbs.jpg",
-      gallery: ["/images/products/vitamin-herbs.jpg", "/images/products/moringa-herbs.jpg"],
+      image: "/images/products/vitamin-herbs-front.jpg",
+      gallery: [
+        "/images/products/vitamin-herbs-front.jpg",
+        "/images/products/vitamin-herbs-pack.jpg",
+      ],
       featured: true,
       active: true,
       badge: "100% Organic",
       highlights: [
-        "Certified Organic & Chemical-Free",
-        "Rich in Natural Vitamins A, C, E & Minerals",
-        "Supports Immunity, Digestion & Natural Energy",
-        "Sealed Freshness Pack (250g)",
+        "Boosts Immunity, Energy & Daily Stamina",
+        "Supports Digestive Health, Skin & Hair Vitality",
+        "Pure Ingredients: Amla, Tulsi, Ashwagandha, Shatavari, Giloy & Mint",
+        "Resealable Freshness Pouch by Phoenix",
       ],
       categoryId: herbsCategory.id,
     },
     {
-      name: "Vintage Paintings",
+      name: "Vintage Botanical & River Landscape Painting",
       slug: "vintage-paintings",
       shortDescription:
-        "Timeless hand-finished vintage landscape oil painting presented in an ornate antique gold frame.",
+        "Classic botanical rose & songbird overlooking a serene mountain river valley — by Phoenix.",
       description:
-        "Bring classic European & heritage gallery charm into your living space. Each Vintage Painting features rich textured brushwork on archival canvas, framed in a handcrafted antique-gold wooden frame. Ready to hang for living rooms, executive offices, and curated interiors.",
+        "An heirloom-style vintage botanical and pastoral river landscape painting by Phoenix. Featuring delicate blush roses, a perched European goldfinch, a stone arched bridge, and tranquil waters beneath misty peaks. Printed & finished on archival museum-grade stock with an ornate vintage border for living rooms, lounges, and boutique spaces.",
       price: 14500,
       compareAtPrice: 18500,
       sku: "SAZ-ART-001",
       stock: 12,
-      image: "/images/products/vintage-painting.jpg",
-      gallery: ["/images/products/vintage-painting.jpg", "/images/products/meadow-painting.jpg"],
+      image: "/images/products/vintage-bird-painting.jpg",
+      gallery: ["/images/products/vintage-bird-painting.jpg"],
       featured: true,
       active: true,
-      badge: "Collector's Piece",
+      badge: "Vintage Edition",
       highlights: [
-        "Archival Canvas with Textured Oil Finish",
-        "Handcrafted Ornate Antique Gold Frame",
-        "Dimensions: 24 x 30 inches (Ready to Hang)",
-        "Secure Wooden Crate Packaging Worldwide",
+        "Archival Museum-Grade Fine Art Finish",
+        "Signature Vintage Border & 'by Phoenix' Seal",
+        "Dimensions: 24 x 30 inches",
+        "Protected Worldwide Crate Packaging",
       ],
       categoryId: artCategory.id,
     },
     {
-      name: "Royal Botanical Scalp & Beard Elixir",
-      slug: "royal-botanical-scalp-elixir",
+      name: "Phoenix Rising Over Sunset Desert Painting",
+      slug: "phoenix-sunset-desert-painting",
       shortDescription:
-        "Concentrated rosemary, argan, and cedarwood oil blend for thicker, healthier hair growth.",
+        "Radiant golden-crimson Phoenix soaring above sunlit desert dunes and saguaro silhouettes.",
       description:
-        "A lightweight, fast-absorbing herbal infusion crafted to stimulate follicles, reduce dryness, and leave hair naturally lustrous.",
-      price: 1850,
-      compareAtPrice: 2300,
-      sku: "SAZ-OIL-002",
-      stock: 30,
-      image: "/images/products/scalp-oil.jpg",
-      gallery: ["/images/products/scalp-oil.jpg", "/images/products/super-oil.jpg"],
-      featured: false,
-      active: true,
-      badge: "New Arrival",
-      highlights: [
-        "Rosemary & Moroccan Argan Blend",
-        "Non-Greasy Fast Absorption",
-        "50ml Amber Glass Dropper",
-      ],
-      categoryId: oilsCategory.id,
-    },
-    {
-      name: "Himalayan Moringa & Turmeric Immunity Pack",
-      slug: "himalayan-moringa-turmeric-pack",
-      shortDescription:
-        "Dual-herb wellness pack combining pure moringa leaf powder and golden curcumin turmeric.",
-      description:
-        "Sourced directly from pristine foothills to support daily anti-inflammatory wellness, metabolism, and natural vitality.",
-      price: 1650,
-      compareAtPrice: null,
-      sku: "SAZ-HRB-002",
-      stock: 40,
-      image: "/images/products/moringa-herbs.jpg",
-      gallery: ["/images/products/moringa-herbs.jpg"],
-      featured: false,
-      active: true,
-      badge: "Pure Harvest",
-      highlights: [
-        "100% Single-Origin Herbs",
-        "No Preservatives or Artificial Colors",
-        "200g Resealable Pouch",
-      ],
-      categoryId: herbsCategory.id,
-    },
-    {
-      name: "Golden Meadow Heritage Framed Canvas",
-      slug: "golden-meadow-heritage-canvas",
-      shortDescription:
-        "Warm pastoral oil-style canvas artwork in a brushed bronze-gold museum frame.",
-      description:
-        "Inspired by 19th-century pastoral landscapes, adding warmth, depth, and sophistication to modern or traditional interiors.",
-      price: 12800,
-      compareAtPrice: 15500,
+        "A commanding signature fine art piece by Phoenix capturing the mythic firebird ascending through amber sunset clouds over dramatic desert ridges. Rich oil-texture depth and warm gilded tones make it a striking centerpiece for executive offices and modern heritage homes.",
+      price: 16500,
+      compareAtPrice: 21000,
       sku: "SAZ-ART-002",
-      stock: 8,
-      image: "/images/products/meadow-painting.jpg",
-      gallery: ["/images/products/meadow-painting.jpg"],
-      featured: false,
+      stock: 10,
+      image: "/images/products/phoenix-desert-painting.jpg",
+      gallery: ["/images/products/phoenix-desert-painting.jpg"],
+      featured: true,
       active: true,
-      badge: "Limited Edition",
+      badge: "Signature Art",
       highlights: [
-        "Museum-Grade Canvas Print & Brushwork",
-        "Solid Wood Antique Frame",
-        "Dimensions: 20 x 24 inches",
+        "Rich Oil-Style Textured Canvas Finish",
+        "Signed 'by Phoenix' Collector Series",
+        "Dimensions: 24 x 32 inches",
+      ],
+      categoryId: artCategory.id,
+    },
+    {
+      name: "Moonlit Alpine Phoenix Fine Art Painting",
+      slug: "moonlit-alpine-phoenix-painting",
+      shortDescription:
+        "Luminous fiery Phoenix ascending over misty indigo pine mountains under a glowing full moon.",
+      description:
+        "A dramatic contrast of blazing ember wings against serene midnight-blue alpine peaks, waterfalls, and starlit mist. Designed by Phoenix to inspire resilience, elegance, and visual depth in contemporary interiors.",
+      price: 15800,
+      compareAtPrice: 19500,
+      sku: "SAZ-ART-003",
+      stock: 10,
+      image: "/images/products/phoenix-moon-painting.jpg",
+      gallery: ["/images/products/phoenix-moon-painting.jpg"],
+      featured: true,
+      active: true,
+      badge: "Limited Series",
+      highlights: [
+        "Vibrant Archival Pigment & Canvas Texture",
+        "Signed 'by Phoenix' Collector Edition",
+        "Dimensions: 24 x 32 inches",
+      ],
+      categoryId: artCategory.id,
+    },
+    {
+      name: "Autumn Lake Phoenix Heritage Painting",
+      slug: "autumn-lake-phoenix-painting",
+      shortDescription:
+        "Golden autumn foliage and tranquil reflective lake beneath the ascending Phoenix.",
+      description:
+        "Warm russet maple leaves, a lone wooden boat on shimmering amber waters, and a majestic Phoenix gliding across the horizon. A timeless fine-art statement piece by Phoenix.",
+      price: 15500,
+      compareAtPrice: 19000,
+      sku: "SAZ-ART-004",
+      stock: 10,
+      image: "/images/products/phoenix-lake-painting.jpg",
+      gallery: ["/images/products/phoenix-lake-painting.jpg"],
+      featured: true,
+      active: true,
+      badge: "Collector's Piece",
+      highlights: [
+        "Museum-Grade Archival Canvas",
+        "Signed 'by Phoenix' Heritage Collection",
+        "Dimensions: 24 x 32 inches",
       ],
       categoryId: artCategory.id,
     },
@@ -227,11 +233,38 @@ async function main() {
     await prisma.product.upsert({
       where: { slug: prod.slug },
       update: {
+        name: prod.name,
+        shortDescription: prod.shortDescription,
+        description: prod.description,
+        price: prod.price,
+        compareAtPrice: prod.compareAtPrice,
         image: prod.image,
         gallery: prod.gallery,
+        featured: prod.featured,
+        badge: prod.badge,
+        highlights: prod.highlights,
+        categoryId: prod.categoryId,
       },
       create: prod,
     });
+  }
+
+  // Remove old placeholder slugs if they have no orders
+  const oldSlugs = [
+    "royal-botanical-scalp-elixir",
+    "himalayan-moringa-turmeric-pack",
+    "golden-meadow-heritage-canvas",
+  ];
+  for (const slug of oldSlugs) {
+    const oldProd = await prisma.product.findUnique({ where: { slug } });
+    if (oldProd) {
+      const orderCount = await prisma.orderItem.count({
+        where: { productId: oldProd.id },
+      });
+      if (orderCount === 0) {
+        await prisma.product.delete({ where: { id: oldProd.id } });
+      }
+    }
   }
 
   // 4. Seed Reviews for the signature products
@@ -289,7 +322,7 @@ async function main() {
       accountNumber: "0104-0105892341",
       iban: "PK42MEZN0001040105892341",
       instructions:
-        "Transfer the exact order total to our Meezan Bank account and enter your Transaction Reference / FT Number below. Worldwide customers may use SWIFT/IBAN.",
+        "Transfer the exact order total to our Meezan Bank account, enter your Transaction Reference / FT Number, and upload a screenshot of your receipt.",
     },
     {
       method: PaymentMethod.EASYPAISA,
@@ -300,7 +333,7 @@ async function main() {
       accountNumber: "0332-5148507",
       iban: "",
       instructions:
-        "Send the exact amount via Easypaisa App or retailer to 0332-5148507 and enter your 11-digit Easypaisa Transaction ID (TID) below.",
+        "Send the exact amount via Easypaisa App to 0332-5148507, enter your TID, and upload the payment screenshot.",
     },
     {
       method: PaymentMethod.JAZZCASH,
@@ -311,7 +344,7 @@ async function main() {
       accountNumber: "0332-5148507",
       iban: "",
       instructions:
-        "Send the exact amount via JazzCash App (*786#) to 0332-5148507 and enter your JazzCash Transaction ID (TID) below.",
+        "Send the exact amount via JazzCash App (*786#) to 0332-5148507, enter your TID, and upload the payment screenshot.",
     },
     {
       method: PaymentMethod.COD,

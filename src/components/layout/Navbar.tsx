@@ -33,16 +33,14 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-cream-200/80 bg-white/85 text-navy-900 backdrop-blur-md transition-all">
       {/* Subtle Light Announcement Bar */}
-      <div className="border-b border-cream-200 bg-cream-100 px-4 py-1.5 text-center text-[11px] font-medium tracking-wide text-navy-800 sm:text-xs">
-        Cash on Delivery in Pakistan • Worldwide Orders by Bank Transfer • Free Delivery Above PKR 5,000
-      </div>
+      
 
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link href="/" className="group flex items-center gap-3">
-          <div className="relative h-11 w-11 overflow-hidden rounded-full border border-gold-400/60 bg-cream-100 shadow-xs transition-transform duration-300 group-hover:scale-105">
+          <div className="relative h-11 w-11 overflow-hidden rounded-full border border-gold-400/60 bg-white shadow-xs transition-transform duration-300 group-hover:scale-105">
             <img
-              src="/images/logo.jpg"
+              src="/images/site-icon.jpg"
               alt="Saz Enterprises by Phoenix"
               className="h-full w-full object-cover"
             />
