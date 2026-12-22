@@ -42,10 +42,7 @@ export function Footer() {
             </Link>
           </div>
 
-          <p className="mt-6 text-xs text-navy-700 sm:text-sm">
-            Cash on Delivery in Pakistan • Worldwide orders by Bank Transfer • Easypaisa &amp; JazzCash Accepted
-          </p>
-
+           
           <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm">
             <a
               href="mailto:info@sazenterprises.com"

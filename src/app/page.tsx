@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { unstable_cache } from "next/cache";
 import {
   ArrowRight,
   ShieldCheck,
@@ -12,56 +11,6 @@ import { ProductCard } from "@/components/products/ProductCard";
 import { HeroSlider } from "@/components/home/HeroSlider";
 
 export const revalidate = 60;
-
-const getHomeCatalog = unstable_cache(
-  async () => {
-    const [categories, rawProducts] = await Promise.all([
-      prisma.category.findMany({
-        orderBy: { sortOrder: "asc" },
-        take: 6,
-      }),
-      prisma.product.findMany({
-        where: { active: true, featured: true },
-        orderBy: { createdAt: "asc" },
-        take: 6,
-        include: {
-          category: { select: { name: true, slug: true } },
-          reviews: { select: { rating: true } },
-        },
-      }),
-    ]);
-
-    const featuredProducts = rawProducts.map((p) => {
-      const reviewCount = p.reviews.length;
-      const avgRating =
-        reviewCount > 0
-          ? Number(
-              (
-                p.reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount
-              ).toFixed(1)
-            )
-          : 5.0;
-      return {
-        id: p.id,
-        name: p.name,
-        slug: p.slug,
-        shortDescription: p.shortDescription,
-        price: p.price,
-        compareAtPrice: p.compareAtPrice,
-        stock: p.stock,
-        image: p.image,
-        badge: p.badge,
-        category: p.category,
-        avgRating,
-        reviewCount,
-      };
-    });
-
-    return { categories, featuredProducts };
-  },
-  ["home-catalog-v1"],
-  { revalidate: 60 }
-);
 
 export default async function HomePage() {
   let categories: {
@@ -88,9 +37,64 @@ export default async function HomePage() {
   }[] = [];
 
   try {
-    const data = await getHomeCatalog();
-    categories = data.categories;
-    featuredProducts = data.featuredProducts;
+    const [cats, rawProducts] = await Promise.all([
+      prisma.category.findMany({
+        orderBy: { sortOrder: "asc" },
+        take: 6,
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          description: true,
+          image: true,
+        },
+      }),
+      prisma.product.findMany({
+        where: { active: true, featured: true },
+        orderBy: { createdAt: "asc" },
+        take: 6,
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          shortDescription: true,
+          price: true,
+          compareAtPrice: true,
+          stock: true,
+          image: true,
+          badge: true,
+          category: { select: { name: true, slug: true } },
+          reviews: { select: { rating: true } },
+        },
+      }),
+    ]);
+
+    categories = cats;
+    featuredProducts = rawProducts.map((p) => {
+      const reviewCount = p.reviews.length;
+      const avgRating =
+        reviewCount > 0
+          ? Number(
+              (
+                p.reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount
+              ).toFixed(1)
+            )
+          : 5.0;
+      return {
+        id: p.id,
+        name: p.name,
+        slug: p.slug,
+        shortDescription: p.shortDescription,
+        price: p.price,
+        compareAtPrice: p.compareAtPrice,
+        stock: p.stock,
+        image: p.image,
+        badge: p.badge,
+        category: p.category,
+        avgRating,
+        reviewCount,
+      };
+    });
   } catch {
     // Graceful fallback if DB is unavailable
   }

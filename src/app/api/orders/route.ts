@@ -57,84 +57,86 @@ export async function POST(request: Request) {
       );
     }
 
-    const order = await prisma.$transaction(async (tx) => {
-      const productIds = data.items.map((i) => i.productId);
-      const products = await tx.product.findMany({
-        where: { id: { in: productIds }, active: true },
-      });
+    const productIds = data.items.map((i) => i.productId);
+    const products = await prisma.product.findMany({
+      where: { id: { in: productIds }, active: true },
+    });
 
-      const productMap = new Map(products.map((p) => [p.id, p]));
-      let subtotal = 0;
+    const productMap = new Map(products.map((p) => [p.id, p]));
+    let subtotal = 0;
 
-      const orderItemsData: {
-        productId: string;
-        productName: string;
-        productImage: string;
-        price: number;
-        quantity: number;
-      }[] = [];
+    const orderItemsData: {
+      productId: string;
+      productName: string;
+      productImage: string;
+      price: number;
+      quantity: number;
+    }[] = [];
 
-      for (const item of data.items) {
-        const product = productMap.get(item.productId);
-        if (!product) {
-          throw new Error(`PRODUCT_UNAVAILABLE:${item.productId}`);
-        }
-        if (product.stock < item.quantity) {
-          throw new Error(
-            `INSUFFICIENT_STOCK:${product.name} (only ${product.stock} left)`
-          );
-        }
-
-        subtotal += product.price * item.quantity;
-        orderItemsData.push({
-          productId: product.id,
-          productName: product.name,
-          productImage: product.image,
-          price: product.price,
-          quantity: item.quantity,
-        });
-
-        await tx.product.update({
-          where: { id: product.id },
-          data: { stock: { decrement: item.quantity } },
-        });
+    for (const item of data.items) {
+      const product = productMap.get(item.productId);
+      if (!product) {
+        throw new Error(`PRODUCT_UNAVAILABLE:${item.productId}`);
+      }
+      if (product.stock < item.quantity) {
+        throw new Error(
+          `INSUFFICIENT_STOCK:${product.name} (only ${product.stock} left)`
+        );
       }
 
-      const isPakistan = data.country.trim().toLowerCase() === "pakistan";
-      const shippingFee = isPakistan ? (subtotal >= 5000 ? 0 : 250) : 3500;
-      const total = subtotal + shippingFee;
-
-      const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-      const orderNumber = `SAZ-${new Date().getFullYear()}-${Date.now()
-        .toString()
-        .slice(-4)}${randomSuffix}`;
-
-      return tx.order.create({
-        data: {
-          orderNumber,
-          userId: session?.userId ?? null,
-          customerName: data.customerName,
-          customerEmail: data.customerEmail,
-          customerPhone: data.customerPhone,
-          shippingAddress: data.shippingAddress,
-          city: data.city,
-          country: data.country,
-          notes: data.notes || null,
-          paymentMethod: data.paymentMethod,
-          paymentStatus: "PENDING",
-          transactionId: data.transactionId || null,
-          paymentScreenshot: data.paymentScreenshot || null,
-          status: "PENDING",
-          subtotal,
-          shippingFee,
-          total,
-          items: {
-            create: orderItemsData,
-          },
-        },
-        include: { items: true },
+      subtotal += product.price * item.quantity;
+      orderItemsData.push({
+        productId: product.id,
+        productName: product.name,
+        productImage: product.image,
+        price: product.price,
+        quantity: item.quantity,
       });
+    }
+
+    const isPakistan = data.country.trim().toLowerCase() === "pakistan";
+    const shippingFee = isPakistan ? (subtotal >= 5000 ? 0 : 250) : 3500;
+    const total = subtotal + shippingFee;
+
+    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+    const orderNumber = `SAZ-${new Date().getFullYear()}-${Date.now()
+      .toString()
+      .slice(-4)}${randomSuffix}`;
+
+    const order = await prisma.order.create({
+      data: {
+        orderNumber,
+        userId: session?.userId ?? null,
+        customerName: data.customerName,
+        customerEmail: data.customerEmail,
+        customerPhone: data.customerPhone,
+        shippingAddress: data.shippingAddress,
+        city: data.city,
+        country: data.country,
+        notes: data.notes || null,
+        paymentMethod: data.paymentMethod,
+        paymentStatus: "PENDING",
+        transactionId: data.transactionId || null,
+        paymentScreenshot: data.paymentScreenshot || null,
+        status: "PENDING",
+        subtotal,
+        shippingFee,
+        total,
+        items: {
+          create: orderItemsData,
+        },
+      },
+      include: { items: true },
     });
+
+    await Promise.all(
+      data.items.map((item) =>
+        prisma.product.update({
+          where: { id: item.productId },
+          data: { stock: { decrement: item.quantity } },
+        })
+      )
+    );
 
     return NextResponse.json({ order }, { status: 201 });
   } catch (err) {
