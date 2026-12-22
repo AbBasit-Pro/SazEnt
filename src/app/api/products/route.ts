@@ -123,12 +123,17 @@ export async function POST(request: Request) {
         highlights: data.highlights,
         categoryId: data.categoryId,
       },
-      include: {
-        category: { select: { id: true, name: true, slug: true } },
-      },
     });
 
-    return NextResponse.json({ product }, { status: 201 });
+    const category = await prisma.category.findUnique({
+      where: { id: product.categoryId },
+      select: { id: true, name: true, slug: true },
+    });
+
+    return NextResponse.json(
+      { product: { ...product, category } },
+      { status: 201 }
+    );
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

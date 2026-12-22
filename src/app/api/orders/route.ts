@@ -103,7 +103,7 @@ export async function POST(request: Request) {
       .toString()
       .slice(-4)}${randomSuffix}`;
 
-    const order = await prisma.order.create({
+    const createdOrder = await prisma.order.create({
       data: {
         orderNumber,
         userId: session?.userId ?? null,
@@ -122,12 +122,21 @@ export async function POST(request: Request) {
         subtotal,
         shippingFee,
         total,
-        items: {
-          create: orderItemsData,
-        },
       },
-      include: { items: true },
     });
+
+    await prisma.orderItem.createMany({
+      data: orderItemsData.map((item) => ({
+        ...item,
+        orderId: createdOrder.id,
+      })),
+    });
+
+    const items = await prisma.orderItem.findMany({
+      where: { orderId: createdOrder.id },
+    });
+
+    const order = { ...createdOrder, items };
 
     await Promise.all(
       data.items.map((item) =>

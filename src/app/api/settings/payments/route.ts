@@ -43,28 +43,28 @@ export async function PATCH(request: Request) {
       );
     }
 
-    const config = await prisma.paymentConfig.upsert({
+    const existingConfig = await prisma.paymentConfig.findUnique({
       where: { method },
-      update: {
-        label: parsed.data.label,
-        enabled: parsed.data.enabled,
-        accountTitle: parsed.data.accountTitle || "",
-        accountNumber: parsed.data.accountNumber || "",
-        bankName: parsed.data.bankName || "",
-        iban: parsed.data.iban || "",
-        instructions: parsed.data.instructions,
-      },
-      create: {
-        method,
-        label: parsed.data.label,
-        enabled: parsed.data.enabled,
-        accountTitle: parsed.data.accountTitle || "",
-        accountNumber: parsed.data.accountNumber || "",
-        bankName: parsed.data.bankName || "",
-        iban: parsed.data.iban || "",
-        instructions: parsed.data.instructions,
-      },
     });
+
+    const configData = {
+      label: parsed.data.label,
+      enabled: parsed.data.enabled,
+      accountTitle: parsed.data.accountTitle || "",
+      accountNumber: parsed.data.accountNumber || "",
+      bankName: parsed.data.bankName || "",
+      iban: parsed.data.iban || "",
+      instructions: parsed.data.instructions,
+    };
+
+    const config = existingConfig
+      ? await prisma.paymentConfig.update({
+          where: { method },
+          data: configData,
+        })
+      : await prisma.paymentConfig.create({
+          data: { method, ...configData },
+        });
 
     return NextResponse.json({ config });
   } catch (err) {

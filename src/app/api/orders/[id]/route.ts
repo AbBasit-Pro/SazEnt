@@ -58,7 +58,7 @@ export async function PATCH(
       );
     }
 
-    const order = await prisma.order.update({
+    const updatedOrder = await prisma.order.update({
       where: { id },
       data: {
         ...(parsed.data.status !== undefined && { status: parsed.data.status }),
@@ -66,10 +66,13 @@ export async function PATCH(
           paymentStatus: parsed.data.paymentStatus,
         }),
       },
-      include: { items: true },
     });
 
-    return NextResponse.json({ order });
+    const items = await prisma.orderItem.findMany({
+      where: { orderId: updatedOrder.id },
+    });
+
+    return NextResponse.json({ order: { ...updatedOrder, items } });
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

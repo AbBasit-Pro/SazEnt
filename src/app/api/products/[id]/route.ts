@@ -82,12 +82,14 @@ export async function PATCH(
         ...(data.highlights !== undefined && { highlights: data.highlights }),
         ...(data.categoryId !== undefined && { categoryId: data.categoryId }),
       },
-      include: {
-        category: { select: { id: true, name: true, slug: true } },
-      },
     });
 
-    return NextResponse.json({ product: updated });
+    const category = await prisma.category.findUnique({
+      where: { id: updated.categoryId },
+      select: { id: true, name: true, slug: true },
+    });
+
+    return NextResponse.json({ product: { ...updated, category } });
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

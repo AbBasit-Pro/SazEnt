@@ -27,12 +27,17 @@ export async function POST(request: Request) {
         title: parsed.data.title || null,
         comment: parsed.data.comment,
       },
-      include: {
-        user: { select: { id: true, name: true } },
-      },
     });
 
-    return NextResponse.json({ review }, { status: 201 });
+    return NextResponse.json(
+      {
+        review: {
+          ...review,
+          user: { id: session.userId, name: session.name },
+        },
+      },
+      { status: 201 }
+    );
   } catch (err) {
     if (err instanceof Error && err.message === "UNAUTHORIZED") {
       return NextResponse.json(
