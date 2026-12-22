@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="linen" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#EDE4D3"/>
+      <stop offset="100%" stop-color="#CCBA9C"/>
+    </radialGradient>
+    <radialGradient id="terracotta" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#D78E5D"/>
+      <stop offset="70%" stop-color="#B56538"/>
+      <stop offset="100%" stop-color="#8A4520"/>
+    </radialGradient>
+    <filter id="bowlSh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#3A2412" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#linen)"/>
+
+  <!-- Botanical sprigs -->
+  <g opacity="0.9">
+    <path d="M620,110 Q670,170 720,230" stroke="#4D6B3C" stroke-width="4" fill="none"/>
+    <ellipse cx="645" cy="128" rx="26" ry="9" transform="rotate(35 645 128)" fill="#5C7D47"/>
+    <ellipse cx="675" cy="165" rx="26" ry="9" transform="rotate(-15 675 165)" fill="#4D6B3C"/>
+    <ellipse cx="705" cy="200" rx="24" ry="9" transform="rotate(30 705 200)" fill="#6B8E54"/>
+
+    <path d="M90,680 Q150,620 210,580" stroke="#4D6B3C" stroke-width="4" fill="none"/>
+    <ellipse cx="125" cy="645" rx="26" ry="9" transform="rotate(-30 125 645)" fill="#6B8E54"/>
+    <ellipse cx="165" cy="615" rx="26" ry="9" transform="rotate(15 165 615)" fill="#4D6B3C"/>
+  </g>
+
+  <!-- Top Left Bowl: Green Organic Moringa & Herbs -->
+  <g transform="translate(300,260)" filter="url(#bowlSh)">
+    <circle cx="0" cy="0" r="155" fill="url(#terracotta)"/>
+    <circle cx="0" cy="0" r="130" fill="#6F8C46"/>
+    <circle cx="-30" cy="-25" r="35" fill="#7D9C50" opacity="0.7"/>
+    <circle cx="40" cy="20" r="42" fill="#5D7838" opacity="0.7"/>
+    <circle cx="15" cy="-40" r="28" fill="#8EAD5F" opacity="0.6"/>
+  </g>
+
+  <!-- Right Bowl: Golden Turmeric & Ginger Roots -->
+  <g transform="translate(555,410)" filter="url(#bowlSh)">
+    <circle cx="0" cy="0" r="128" fill="url(#terracotta)"/>
+    <circle cx="0" cy="0" r="106" fill="#C98A2C"/>
+    <circle cx="-25" cy="15" r="32" fill="#DDA03C" opacity="0.8"/>
+    <circle cx="28" cy="-18" r="30" fill="#B5761E" opacity="0.7"/>
+  </g>
+
+  <!-- Bottom Left Bowl: Hibiscus & Rosehip Vitamin Blend -->
+  <g transform="translate(275,545)" filter="url(#bowlSh)">
+    <circle cx="0" cy="0" r="115" fill="url(#terracotta)"/>
+    <circle cx="0" cy="0" r="94" fill="#9E525E"/>
+    <circle cx="-18" cy="-15" r="26" fill="#B56572" opacity="0.75"/>
+    <circle cx="22" cy="18" r="28" fill="#843E49" opacity="0.75"/>
+  </g>
+</svg>
