@@ -38,11 +38,11 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link href="/" className="group flex items-center gap-3">
-          <div className="relative h-11 w-11 overflow-hidden rounded-full border border-gold-400/60 bg-[#0B1938] shadow-xs transition-transform duration-300 group-hover:scale-105">
+          <div className="relative h-12 w-12 overflow-hidden rounded-xl bg-[#0B1D42] p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-105">
             <img
               src="/images/logo.jpg"
               alt="Phoenix by Saz Enterprises"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain"
             />
           </div>
           <div className="leading-tight">

@@ -30,6 +30,7 @@ export default async function HomePage() {
     compareAtPrice: number | null;
     stock: number;
     image: string;
+    gallery: string[];
     badge: string | null;
     category: { name: string; slug: string };
     avgRating: number;
@@ -62,6 +63,7 @@ export default async function HomePage() {
           compareAtPrice: true,
           stock: true,
           image: true,
+          gallery: true,
           badge: true,
           category: { select: { name: true, slug: true } },
           reviews: { select: { rating: true } },
@@ -89,6 +91,7 @@ export default async function HomePage() {
         compareAtPrice: p.compareAtPrice,
         stock: p.stock,
         image: p.image,
+        gallery: p.gallery,
         badge: p.badge,
         category: p.category,
         avgRating,
@@ -173,11 +176,11 @@ export default async function HomePage() {
               href={`/shop?category=${cat.slug}`}
               className="group overflow-hidden rounded-3xl border border-cream-200 bg-white shadow-xs transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-400/70 hover:shadow-[0_20px_40px_-15px_rgba(30,41,59,0.1)]"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-cream-100">
+              <div className="aspect-square overflow-hidden bg-[#F8F5EE] p-3">
                 <img
                   src={cat.image}
                   alt={cat.name}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                  className="h-full w-full rounded-2xl object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
               <div className="p-6 text-center">
@@ -239,10 +242,10 @@ export default async function HomePage() {
       <section className="border-t border-cream-200 bg-white py-16">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="flex justify-center lg:col-span-4">
-            <div className="h-56 w-56 overflow-hidden rounded-3xl border-2 border-gold-500/60 bg-[#0B1938] p-1.5 shadow-xl transition-transform duration-500 hover:scale-105">
+            <div className="h-64 w-56 overflow-hidden rounded-3xl bg-[#0B1D42] p-2 shadow-xl transition-transform duration-500 hover:scale-105">
               <img
                 src="/images/logo.jpg"
-                alt="Saz Enterprises Crest"
+                alt="Phoenix by Saz Enterprises"
                 className="h-full w-full rounded-2xl object-contain"
               />
             </div>

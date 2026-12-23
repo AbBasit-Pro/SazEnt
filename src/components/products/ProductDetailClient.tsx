@@ -152,11 +152,11 @@ export function ProductDetailClient({ product }: ProductDetailProps) {
       <div className="grid gap-10 lg:grid-cols-12">
         {/* Gallery with Arrows, Zoom & Design Thumbnails */}
         <div className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-3xl border border-cream-200 bg-white shadow-sm">
+          <div className="relative overflow-hidden rounded-3xl border border-cream-200 bg-[#F8F5EE] p-3 shadow-sm">
             <img
               src={selectedImage}
               alt={`${product.name} ${designLabel ?? ""}`}
-              className="aspect-[4/4] w-full object-cover transition-all duration-300"
+              className="aspect-square w-full rounded-2xl object-contain transition-all duration-300"
             />
 
             {/* Zoom Button */}

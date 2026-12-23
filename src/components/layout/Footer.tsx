@@ -9,11 +9,11 @@ export function Footer() {
           {/* Brand Column */}
           <div>
             <Link href="/" className="inline-block">
-              <div className="h-28 w-28 overflow-hidden rounded-2xl border border-gold-400/50 bg-[#0B1938] p-1 shadow-lg">
+              <div className="h-36 w-28 overflow-hidden rounded-2xl bg-[#0B1D42] transition-transform duration-300 hover:scale-105">
                 <img
                   src="/images/logo.jpg"
-                  alt="Saz Enterprises by Phoenix"
-                  className="h-full w-full rounded-xl object-contain"
+                  alt="Phoenix by Saz Enterprises"
+                  className="h-full w-full object-contain"
                 />
               </div>
             </Link>
