@@ -43,6 +43,7 @@ interface Product {
   sku?: string | null;
   stock: number;
   image: string;
+  gallery?: string[];
   featured: boolean;
   active: boolean;
   badge?: string | null;
@@ -105,6 +106,7 @@ export default function AdminDashboardPage() {
   const [pComparePrice, setPComparePrice] = useState("");
   const [pStock, setPStock] = useState("20");
   const [pImage, setPImage] = useState("/images/products/super-oil.jpg");
+  const [pGallery, setPGallery] = useState<string[]>([]);
   const [pBadge, setPBadge] = useState("");
   const [pCategoryId, setPCategoryId] = useState("");
   const [pFeatured, setPFeatured] = useState(true);
@@ -170,6 +172,7 @@ export default function AdminDashboardPage() {
     setPComparePrice("");
     setPStock("25");
     setPImage("/images/products/super-oil.jpg");
+    setPGallery([]);
     setPBadge("");
     setPCategoryId(categories[0]?.id ?? "");
     setPFeatured(true);
@@ -187,6 +190,13 @@ export default function AdminDashboardPage() {
     setPComparePrice(p.compareAtPrice ? String(p.compareAtPrice) : "");
     setPStock(String(p.stock));
     setPImage(p.image);
+    setPGallery(
+      Array.isArray(p.gallery) && p.gallery.length > 0
+        ? p.gallery
+        : p.image
+          ? [p.image]
+          : []
+    );
     setPBadge(p.badge ?? "");
     setPCategoryId(p.categoryId);
     setPFeatured(p.featured);
@@ -226,8 +236,53 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const handleMultipleProductImages = async (files: FileList) => {
+    const fileArray = Array.from(files);
+    if (fileArray.length === 0) return;
+    setUploadingProductImg(true);
+    try {
+      const uploadedUrls: string[] = [];
+      for (const file of fileArray) {
+        const formData = new FormData();
+        formData.append("file", file);
+        const res = await fetch("/api/upload", {
+          method: "POST",
+          body: formData,
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || `Failed to upload ${file.name}`, "error");
+          continue;
+        }
+        uploadedUrls.push(data.url);
+      }
+      if (uploadedUrls.length > 0) {
+        setPGallery((prev) => {
+          const next = [...prev, ...uploadedUrls];
+          if (!pImage || prev.length === 0) {
+            setPImage(uploadedUrls[0]);
+          }
+          return next;
+        });
+        showToast(
+          `${uploadedUrls.length} image${uploadedUrls.length > 1 ? "s" : ""} added to gallery!`
+        );
+      }
+    } catch {
+      showToast("Network error while uploading images", "error");
+    } finally {
+      setUploadingProductImg(false);
+    }
+  };
+
   const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
+    const galleryList =
+      pGallery.length > 0
+        ? pGallery
+        : pImage
+          ? [pImage]
+          : [];
     const payload = {
       name: pName,
       slug: pSlug || slugify(pName),
@@ -236,7 +291,8 @@ export default function AdminDashboardPage() {
       price: Number(pPrice),
       compareAtPrice: pComparePrice ? Number(pComparePrice) : null,
       stock: Number(pStock),
-      image: pImage,
+      image: pImage || galleryList[0],
+      gallery: galleryList,
       badge: pBadge,
       categoryId: pCategoryId,
       featured: pFeatured,
@@ -1123,42 +1179,98 @@ export default function AdminDashboardPage() {
                   />
                 </div>
 
-                <div>
+                <div className="sm:col-span-2">
                   <label className="block text-xs font-bold uppercase text-navy-900">
-                    Product Image *
+                    Product Images &amp; Designs * ({pGallery.length || (pImage ? 1 : 0)} uploaded)
                   </label>
-                  <div className="mt-1 flex items-center gap-2.5">
+                  <p className="mt-0.5 text-[11px] text-navy-700/70">
+                    You can select and upload multiple photos at once — each photo becomes a selectable design button on the product page.
+                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-2.5">
                     {pImage && (
                       <img
                         src={pImage}
-                        alt="Preview"
-                        className="h-11 w-11 shrink-0 rounded-xl border border-cream-200 object-cover"
+                        alt="Main Preview"
+                        className="h-12 w-12 shrink-0 rounded-xl border-2 border-[#0B1D42] object-cover"
+                        title="Main thumbnail"
                       />
                     )}
-                    <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-gold-400 bg-cream-50 px-3 py-2 text-xs font-semibold text-navy-900 transition hover:bg-cream-100">
+                    <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gold-400 bg-cream-50 px-4 py-2.5 text-xs font-semibold text-navy-900 transition hover:bg-cream-100">
                       <ImagePlus className="h-4 w-4 text-gold-600" />
                       <span>
-                        {uploadingProductImg ? "Uploading..." : "Upload Photo"}
+                        {uploadingProductImg
+                          ? "Uploading photos..."
+                          : "Upload One or Multiple Photos"}
                       </span>
                       <input
                         type="file"
                         accept="image/*"
+                        multiple
                         disabled={uploadingProductImg}
                         onChange={(e) => {
-                          const f = e.target.files?.[0];
-                          if (f) handleImageUpload(f, "product");
+                          if (e.target.files && e.target.files.length > 0) {
+                            handleMultipleProductImages(e.target.files);
+                            e.target.value = "";
+                          }
                         }}
                         className="hidden"
                       />
                     </label>
                   </div>
+
+                  {/* Gallery Thumbnails Grid */}
+                  {pGallery.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-2.5 rounded-2xl border border-cream-200 bg-cream-50/70 p-3 max-h-48 overflow-y-auto">
+                      {pGallery.map((imgUrl, idx) => {
+                        const isMain = pImage === imgUrl;
+                        return (
+                          <div
+                            key={`${imgUrl}-${idx}`}
+                            className={`group relative h-16 w-16 overflow-hidden rounded-xl border-2 transition ${
+                              isMain
+                                ? "border-[#0B1D42] ring-2 ring-gold-400/60"
+                                : "border-cream-200"
+                            }`}
+                          >
+                            <img
+                              src={imgUrl}
+                              alt={`Design ${idx + 1}`}
+                              onClick={() => setPImage(imgUrl)}
+                              title="Click to set as main image"
+                              className="h-full w-full cursor-pointer object-cover"
+                            />
+                            <span className="absolute bottom-0.5 left-0.5 rounded bg-black/65 px-1 text-[9px] font-bold text-white">
+                              #{idx + 1}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setPGallery((prev) => {
+                                  const next = prev.filter((_, i) => i !== idx);
+                                  if (isMain) {
+                                    setPImage(next[0] ?? "");
+                                  }
+                                  return next;
+                                });
+                              }}
+                              title="Remove image"
+                              className="absolute right-0.5 top-0.5 rounded-full bg-rose-600 p-0.5 text-white opacity-90 hover:bg-rose-700"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
                   <input
                     type="text"
                     required
                     value={pImage}
                     onChange={(e) => setPImage(e.target.value)}
-                    placeholder="Or paste image URL / path"
-                    className="mt-1.5 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-1.5 text-xs"
+                    placeholder="Main image URL / path"
+                    className="mt-2 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-1.5 text-xs"
                   />
                 </div>
               </div>
