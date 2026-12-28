@@ -1,11 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  ShieldCheck,
-  Truck,
-  Leaf,
-  CreditCard,
-} from "lucide-react";
+import { Headphones, MapPin, PackageCheck } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { ProductCard } from "@/components/products/ProductCard";
 import { HeroSlider } from "@/components/home/HeroSlider";
@@ -102,185 +96,188 @@ export default async function HomePage() {
     // Graceful fallback if DB is unavailable
   }
 
+  const marqueeText =
+    "PHOENIX BY SAZ ENTERPRISES — PURE HERBAL OILS, 100% ORGANIC VITAMIN HERBS & 33 VINTAGE ART DESIGNS • CASH ON DELIVERY IN PAKISTAN • ";
+
   return (
-    <div>
-      {/* Full-Width Animated Hero Slider */}
+    <div className="w-full overflow-x-hidden bg-white text-black">
+      {/* 1. Full-Width Animated Monochrome Hero Slider */}
       <HeroSlider />
 
-      {/* Light Trust Strip */}
-      <section className="border-y border-cream-200 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 lg:grid-cols-4 lg:px-8">
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cream-100 text-gold-600">
-              <Leaf className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-navy-950">100% Authentic</p>
-              <p className="text-xs text-navy-700/75">Pure organic &amp; curated</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cream-100 text-gold-600">
-              <Truck className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-navy-950">Fast Delivery</p>
-             
-            </div>
-          </div>
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cream-100 text-gold-600">
-              <CreditCard className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-navy-950">Verified Payments</p>
-              <p className="text-xs text-navy-700/75">Bank, Easypaisa, JazzCash, COD</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cream-100 text-gold-600">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-navy-950">Trusted Worldwide</p>
-              <p className="text-xs text-navy-700/75">Global Bank Transfer orders</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Shop by Category */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">
-              Curated Departments
-            </span>
-            <h2 className="font-display mt-1 text-3xl font-bold text-navy-950 sm:text-4xl">
-              Shop by Category
-            </h2>
-          </div>
-          <Link
-            href="/shop"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 transition hover:text-gold-600"
-          >
-            <span>View All Products</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              href={`/shop?category=${cat.slug}`}
-              className="group overflow-hidden rounded-3xl border border-cream-200 bg-white shadow-xs transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-400/70 hover:shadow-[0_20px_40px_-15px_rgba(30,41,59,0.1)]"
+      {/* 2. Animated Black & White Marquee Ticker */}
+      <section
+        id="home-marquee"
+        className="w-full overflow-hidden border-y border-black bg-black py-4 text-white sm:py-5"
+      >
+        <div className="animate-marquee">
+          {[0, 1, 2, 3].map((i) => (
+            <span
+              key={i}
+              className="whitespace-nowrap px-6 text-xs font-medium tracking-[0.22em] uppercase sm:text-sm"
             >
-              <div className="aspect-square overflow-hidden bg-[#F8F5EE] p-3">
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  className="h-full w-full rounded-2xl object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="p-6 text-center">
-                <h3 className="font-display text-xl font-bold text-navy-950 transition-colors group-hover:text-gold-600">
-                  {cat.name}
-                </h3>
-                {cat.description && (
-                  <p className="mt-1.5 text-xs leading-relaxed text-navy-700/80 line-clamp-2">
-                    {cat.description}
-                  </p>
-                )}
-              </div>
-            </Link>
+              {marqueeText}
+            </span>
           ))}
         </div>
       </section>
 
-      {/* Featured Products */}
-      <section className="border-t border-cream-200 bg-cream-100/50 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">
-                Customer Favorites
-              </span>
-              <h2 className="font-display mt-1 text-3xl font-bold text-navy-950 sm:text-4xl">
-                Featured Products
-              </h2>
-            </div>
-            <Link
-              href="/shop"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 transition hover:text-gold-600"
-            >
-              <span>Browse Full Catalog</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+      {/* 3. Vibrant Editorial Categories Grid (Text cleanly below photo — never covers product!) */}
+      <section className="w-full border-b border-black/10 bg-white py-12 sm:py-16">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 text-center sm:mb-12">
+            <p className="animate-fade-up text-[10px] tracking-[0.24em] text-black/55 uppercase">
+              Curated Departments
+            </p>
+            <h2 className="animate-fade-up-delay-1 font-display mt-2 text-xl text-black sm:text-3xl">
+              Shop by Category
+            </h2>
+          </div>
+
+          <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
+            {categories.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/shop?category=${cat.slug}`}
+                className="animate-fade-in-scale group flex flex-col overflow-hidden border border-black/12 bg-white transition-all duration-500 hover:-translate-y-1.5 hover:border-black hover:shadow-[0_24px_45px_-16px_rgba(0,0,0,0.16)]"
+              >
+                <div className="relative aspect-square w-full overflow-hidden bg-[#F7F7F7] p-4 sm:p-5">
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col items-center justify-between border-t border-black/10 px-5 py-5 text-center">
+                  <h3 className="font-display text-base text-black sm:text-lg">
+                    {cat.name}
+                  </h3>
+                  {cat.description && (
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-black/60">
+                      {cat.description}
+                    </p>
+                  )}
+                  <span className="mt-4 inline-block border-b border-black pb-0.5 text-[10px] font-semibold tracking-[0.22em] text-black uppercase transition-all duration-300 group-hover:tracking-[0.28em]">
+                    Explore Collection
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Featured Products Section (min-w-0 guarantees zero mobile overflow!) */}
+      <section className="w-full border-b border-black/15 bg-[#F5F5F5] py-12 sm:py-16">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 text-center sm:mb-12">
+            <p className="text-[10px] tracking-[0.24em] text-black/55 uppercase">
+              Signature Edit
+            </p>
+            <h2 className="font-display mt-2 text-xl text-black sm:text-3xl">
+              Featured Collection
+            </h2>
           </div>
 
           {featuredProducts.length > 0 ? (
-            <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
               {featuredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
           ) : (
-            <div className="mt-8 rounded-3xl border border-cream-200 bg-white p-10 text-center">
-              <p className="font-display text-xl font-bold text-navy-950">
-                No featured products loaded yet
-              </p>
-              <p className="mt-2 text-sm text-navy-700">
-                Run <code>npm run db:push &amp;&amp; npm run db:seed</code> to populate your catalog.
+            <div className="border border-black/15 bg-white p-10 text-center">
+              <p className="font-display text-base text-black">
+                No Featured Products Loaded
               </p>
             </div>
           )}
+
+          <div className="mt-10 text-center sm:mt-12">
+            <Link
+              href="/shop"
+              className="btn-animated inline-block border border-black bg-transparent px-10 py-3.5 text-[11px] font-medium tracking-[0.22em] text-black uppercase transition hover:bg-black hover:text-white"
+            >
+              View All Products
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Light Editorial Brand Story */}
-      <section className="border-t border-cream-200 bg-white py-16">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="flex justify-center lg:col-span-4">
-            <div className="h-64 w-56 overflow-hidden rounded-3xl bg-[#0B1D42] p-2 shadow-xl transition-transform duration-500 hover:scale-105">
+      {/* 5. Circular Full-Logo Brand Story */}
+      <section className="w-full border-b border-black/15 bg-white py-12 sm:py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="flex justify-center lg:col-span-5">
+            <div className="animate-fade-in-scale flex h-56 w-56 items-center justify-center overflow-hidden rounded-full bg-[#091834] p-7 shadow-xl transition-transform duration-500 hover:scale-105 sm:h-72 sm:w-72 sm:p-9">
               <img
                 src="/images/logo.jpg"
                 alt="Phoenix by Saz Enterprises"
-                className="h-full w-full rounded-2xl object-contain"
+                className="h-full w-full object-contain"
               />
             </div>
           </div>
-          <div className="lg:col-span-8">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">
+          <div className="text-center lg:col-span-7 lg:text-left">
+            <p className="text-[10px] tracking-[0.24em] text-black/55 uppercase">
               The Phoenix Standard
-            </span>
-            <h2 className="font-display mt-2 text-3xl font-bold text-navy-950 sm:text-4xl">
+            </p>
+            <h2 className="font-display mt-3 text-xl text-black sm:text-3xl">
               Quality Products. Trusted Shopping.
             </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-navy-700 sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-black/75">
               Headquartered in Gujranwala, Punjab, Pakistan,{" "}
-              <strong className="text-navy-950">
-                Saz Enterprises by Phoenix
+              <strong className="text-black">
+                Phoenix by Saz Enterprises
               </strong>{" "}
-              bridges pure botanical wellness with timeless artistic heritage.
-              Pay seamlessly via{" "}
-              <strong>Cash on Delivery, Easypaisa, JazzCash, or Bank Transfer</strong>{" "}
-              with receipt verification and dedicated WhatsApp support.
+              bridges pure botanical wellness with timeless fine-art heritage.
+              Order effortlessly via Cash on Delivery across Pakistan or
+              worldwide via Bank Transfer, Easypaisa, and JazzCash.
             </p>
-            <div className="mt-7 flex flex-wrap gap-4">
+            <div className="mt-7 flex flex-wrap justify-center gap-3.5 lg:justify-start">
               <Link
                 href="/about"
-                className="rounded-full bg-navy-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-gold-600"
+                className="btn-animated bg-black px-8 py-3.5 text-[11px] font-medium tracking-[0.2em] text-white uppercase transition hover:bg-neutral-800"
               >
-                Read Our Story
+                Our Story
               </Link>
               <Link
                 href="/contact"
-                className="rounded-full border border-cream-200 bg-cream-50 px-6 py-3 text-sm font-semibold text-navy-900 transition hover:border-gold-400"
+                className="border border-black px-8 py-3.5 text-[11px] font-medium tracking-[0.2em] text-black uppercase transition hover:bg-black hover:text-white"
               >
-                Contact Support
+                Contact Us
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Minimal 3-Column Trust Bar */}
+      <section className="w-full bg-[#F5F5F5] py-12 sm:py-14">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-6 text-center sm:grid-cols-3 sm:gap-10">
+          <div className="flex flex-col items-center transition-transform duration-300 hover:-translate-y-1">
+            <PackageCheck className="h-8 w-8 text-black" strokeWidth={1.25} />
+            <p className="mt-3.5 text-[11px] font-semibold tracking-[0.2em] text-black uppercase">
+              Order Tracking
+            </p>
+            <p className="mt-1 text-xs text-black/60">
+              Track nationwide &amp; global parcels
+            </p>
+          </div>
+          <div className="flex flex-col items-center transition-transform duration-300 hover:-translate-y-1">
+            <MapPin className="h-8 w-8 text-black" strokeWidth={1.25} />
+            <p className="mt-3.5 text-[11px] font-semibold tracking-[0.2em] text-black uppercase">
+              Gujranwala HQ
+            </p>
+            <p className="mt-1 text-xs text-black/60">
+              COD Pakistan • Worldwide Shipping
+            </p>
+          </div>
+          <div className="flex flex-col items-center transition-transform duration-300 hover:-translate-y-1">
+            <Headphones className="h-8 w-8 text-black" strokeWidth={1.25} />
+            <p className="mt-3.5 text-[11px] font-semibold tracking-[0.2em] text-black uppercase">
+              Support 24/7
+            </p>
+            <p className="mt-1 text-xs text-black/60">
+              info@sazenterprises.com
+            </p>
           </div>
         </div>
       </section>

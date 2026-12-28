@@ -416,105 +416,105 @@ export default function AdminDashboardPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cream-200 pb-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#CFCFCF] pb-6">
         <div>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">
-            Dynamic Store Management
+          <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#C09E5A]">
+            Store Management
           </span>
-          <h1 className="font-display mt-1 text-3xl font-bold text-navy-900">
-            Saz Enterprises Admin Portal
+          <h1 className="font-display mt-1.5 text-2xl text-[#1C1C1C] sm:text-3xl">
+            Phoenix Admin Portal
           </h1>
         </div>
 
         <button
           onClick={openNewProduct}
-          className="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-semibold text-gold-300 shadow-md transition hover:bg-navy-800"
+          className="inline-flex items-center gap-2 bg-[#1C1C1C] px-6 py-3 text-[11px] font-medium tracking-[0.18em] text-white uppercase transition hover:bg-[#333333]"
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-4 w-4" strokeWidth={1.5} />
           <span>Add New Product</span>
         </button>
       </div>
 
       {/* KPI Cards */}
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-cream-200 bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-navy-800/60">
+      <div className="mt-6 grid gap-px border border-[#CFCFCF] bg-[#CFCFCF] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="bg-white p-6">
+          <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#1C1C1C]/60">
             Total Revenue
           </p>
-          <p className="font-display mt-1 text-2xl font-bold text-navy-900">
+          <p className="font-display mt-2 text-2xl text-[#1C1C1C]">
             {formatPKR(totalRevenue)}
           </p>
         </div>
-        <div className="rounded-2xl border border-cream-200 bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-navy-800/60">
+        <div className="bg-white p-6">
+          <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#1C1C1C]/60">
             Total Orders
           </p>
-          <p className="font-display mt-1 text-2xl font-bold text-navy-900">
+          <p className="font-display mt-2 text-2xl text-[#1C1C1C]">
             {orders.length}
           </p>
         </div>
-        <div className="rounded-2xl border border-cream-200 bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-navy-800/60">
+        <div className="bg-white p-6">
+          <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#1C1C1C]/60">
             Products
           </p>
-          <p className="font-display mt-1 text-2xl font-bold text-navy-900">
+          <p className="font-display mt-2 text-2xl text-[#1C1C1C]">
             {products.length}
           </p>
         </div>
-        <div className="rounded-2xl border border-cream-200 bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-navy-800/60">
+        <div className="bg-white p-6">
+          <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#1C1C1C]/60">
             Categories
           </p>
-          <p className="font-display mt-1 text-2xl font-bold text-navy-900">
+          <p className="font-display mt-2 text-2xl text-[#1C1C1C]">
             {categories.length}
           </p>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="mt-8 flex flex-wrap gap-2 border-b border-cream-200 pb-3">
+      <div className="mt-8 flex flex-wrap gap-0 border-b border-[#CFCFCF]">
         <button
           onClick={() => setTab("products")}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`inline-flex items-center gap-2 border-b-2 px-5 py-3.5 text-[11px] font-medium tracking-[0.18em] uppercase transition ${
             tab === "products"
-              ? "bg-navy-900 text-gold-300"
-              : "bg-white text-navy-800 hover:bg-cream-100"
+              ? "border-[#1C1C1C] bg-white text-[#1C1C1C]"
+              : "border-transparent text-[#1C1C1C]/60 hover:text-[#1C1C1C]"
           }`}
         >
-          <Package className="h-4 w-4" />
+          <Package className="h-4 w-4" strokeWidth={1.5} />
           <span>Products</span>
         </button>
         <button
           onClick={() => setTab("categories")}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`inline-flex items-center gap-2 border-b-2 px-5 py-3.5 text-[11px] font-medium tracking-[0.18em] uppercase transition ${
             tab === "categories"
-              ? "bg-navy-900 text-gold-300"
-              : "bg-white text-navy-800 hover:bg-cream-100"
+              ? "border-[#1C1C1C] bg-white text-[#1C1C1C]"
+              : "border-transparent text-[#1C1C1C]/60 hover:text-[#1C1C1C]"
           }`}
         >
-          <FolderTree className="h-4 w-4" />
+          <FolderTree className="h-4 w-4" strokeWidth={1.5} />
           <span>Categories</span>
         </button>
         <button
           onClick={() => setTab("orders")}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`inline-flex items-center gap-2 border-b-2 px-5 py-3.5 text-[11px] font-medium tracking-[0.18em] uppercase transition ${
             tab === "orders"
-              ? "bg-navy-900 text-gold-300"
-              : "bg-white text-navy-800 hover:bg-cream-100"
+              ? "border-[#1C1C1C] bg-white text-[#1C1C1C]"
+              : "border-transparent text-[#1C1C1C]/60 hover:text-[#1C1C1C]"
           }`}
         >
-          <ShoppingCart className="h-4 w-4" />
+          <ShoppingCart className="h-4 w-4" strokeWidth={1.5} />
           <span>Orders</span>
         </button>
         <button
           onClick={() => setTab("payments")}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`inline-flex items-center gap-2 border-b-2 px-5 py-3.5 text-[11px] font-medium tracking-[0.18em] uppercase transition ${
             tab === "payments"
-              ? "bg-navy-900 text-gold-300"
-              : "bg-white text-navy-800 hover:bg-cream-100"
+              ? "border-[#1C1C1C] bg-white text-[#1C1C1C]"
+              : "border-transparent text-[#1C1C1C]/60 hover:text-[#1C1C1C]"
           }`}
         >
-          <CreditCard className="h-4 w-4" />
+          <CreditCard className="h-4 w-4" strokeWidth={1.5} />
           <span>Payment Methods</span>
         </button>
       </div>
@@ -522,16 +522,16 @@ export default function AdminDashboardPage() {
       {/* Tab Content */}
       <div className="mt-6">
         {loading ? (
-          <div className="rounded-2xl border border-cream-200 bg-white p-10 text-center text-sm text-navy-800/70">
+          <div className="rounded-none border border-[#DDDDDD] bg-white p-10 text-center text-sm text-navy-800/70">
             Loading store data...
           </div>
         ) : (
           <>
             {/* PRODUCTS TAB */}
             {tab === "products" && (
-              <div className="overflow-x-auto rounded-2xl border border-cream-200 bg-white shadow-xs">
+              <div className="overflow-x-auto rounded-none border border-[#DDDDDD] bg-white shadow-xs">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-cream-200 bg-cream-50 text-xs font-bold uppercase tracking-wider text-navy-900">
+                  <thead className="border-b border-[#DDDDDD] bg-[#F7F7F7] text-xs font-bold uppercase tracking-wider text-[#1C1C1C]">
                     <tr>
                       <th className="px-4 py-3">Product</th>
                       <th className="px-4 py-3">Category</th>
@@ -543,16 +543,16 @@ export default function AdminDashboardPage() {
                   </thead>
                   <tbody className="divide-y divide-cream-200">
                     {products.map((p) => (
-                      <tr key={p.id} className="hover:bg-cream-50/50">
+                      <tr key={p.id} className="hover:bg-[#F7F7F7]/50">
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-3">
                             <img
                               src={p.image}
                               alt={p.name}
-                              className="h-11 w-11 rounded-lg object-cover bg-cream-100"
+                              className="h-11 w-11 rounded-lg object-cover bg-[#EFEFEF]"
                             />
                             <div>
-                              <p className="font-semibold text-navy-900">
+                              <p className="font-semibold text-[#1C1C1C]">
                                 {p.name}
                               </p>
                               <p className="text-xs text-navy-800/60">
@@ -565,7 +565,7 @@ export default function AdminDashboardPage() {
                         <td className="px-4 py-3 text-xs font-medium text-navy-800">
                           {p.category?.name}
                         </td>
-                        <td className="px-4 py-3 font-bold text-navy-900">
+                        <td className="px-4 py-3 font-bold text-[#1C1C1C]">
                           {formatPKR(p.price)}
                         </td>
                         <td className="px-4 py-3">{p.stock}</td>
@@ -584,14 +584,14 @@ export default function AdminDashboardPage() {
                           <div className="inline-flex items-center gap-2">
                             <button
                               onClick={() => openEditProduct(p)}
-                              className="rounded-lg border border-cream-200 p-1.5 text-navy-900 hover:border-gold-500"
+                              className="rounded-lg border border-[#DDDDDD] p-1.5 text-[#1C1C1C] hover:border-gold-500"
                               title="Edit"
                             >
                               <Edit3 className="h-4 w-4" />
                             </button>
                             <button
                               onClick={() => handleDeleteProduct(p.id)}
-                              className="rounded-lg border border-cream-200 p-1.5 text-rose-600 hover:bg-rose-50"
+                              className="rounded-lg border border-[#DDDDDD] p-1.5 text-rose-600 hover:bg-rose-50"
                               title="Delete"
                             >
                               <Trash2 className="h-4 w-4" />
@@ -610,13 +610,13 @@ export default function AdminDashboardPage() {
               <div className="grid gap-8 lg:grid-cols-12">
                 <form
                   onSubmit={handleCreateCategory}
-                  className="space-y-4 rounded-2xl border border-cream-200 bg-white p-6 lg:col-span-5"
+                  className="space-y-4 rounded-none border border-[#DDDDDD] bg-white p-6 lg:col-span-5"
                 >
-                  <h2 className="font-display text-lg font-bold text-navy-900">
+                  <h2 className="font-display text-lg font-bold text-[#1C1C1C]">
                     Add New Category
                   </h2>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-navy-900">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#1C1C1C]">
                       Name *
                     </label>
                     <input
@@ -627,11 +627,11 @@ export default function AdminDashboardPage() {
                         setCName(e.target.value);
                         setCSlug(slugify(e.target.value));
                       }}
-                      className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-navy-900">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#1C1C1C]">
                       Slug *
                     </label>
                     <input
@@ -639,11 +639,11 @@ export default function AdminDashboardPage() {
                       required
                       value={cSlug}
                       onChange={(e) => setCSlug(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-navy-900">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#1C1C1C]">
                       Category Image *
                     </label>
                     <div className="mt-1.5 flex items-center gap-3">
@@ -651,11 +651,11 @@ export default function AdminDashboardPage() {
                         <img
                           src={cImage}
                           alt="Category preview"
-                          className="h-12 w-12 shrink-0 rounded-xl border border-cream-200 object-cover"
+                          className="h-12 w-12 shrink-0 rounded-none border border-[#DDDDDD] object-cover"
                         />
                       )}
-                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-gold-400/60 bg-cream-50 px-3.5 py-2 text-xs font-semibold text-navy-900 transition hover:bg-cream-100">
-                        <ImagePlus className="h-4 w-4 text-gold-600" />
+                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-none border border-gold-400/60 bg-[#F7F7F7] px-3.5 py-2 text-xs font-semibold text-[#1C1C1C] transition hover:bg-[#EFEFEF]">
+                        <ImagePlus className="h-4 w-4 text-[#C09E5A]" />
                         <span>
                           {uploadingCategoryImg ? "Uploading..." : "Upload Image"}
                         </span>
@@ -677,23 +677,23 @@ export default function AdminDashboardPage() {
                       value={cImage}
                       onChange={(e) => setCImage(e.target.value)}
                       placeholder="Or paste image URL / path"
-                      className="mt-2 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-xs"
+                      className="mt-2 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-navy-900">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#1C1C1C]">
                       Description
                     </label>
                     <textarea
                       rows={2}
                       value={cDesc}
                       onChange={(e) => setCDesc(e.target.value)}
-                      className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-navy-900 py-2.5 text-sm font-semibold text-gold-300"
+                    className="w-full rounded-none bg-[#1C1C1C] py-2.5 text-sm font-semibold text-white"
                   >
                     Create Category
                   </button>
@@ -703,24 +703,24 @@ export default function AdminDashboardPage() {
                   {categories.map((c) => (
                     <div
                       key={c.id}
-                      className="flex items-center justify-between rounded-2xl border border-cream-200 bg-white p-4"
+                      className="flex items-center justify-between rounded-none border border-[#DDDDDD] bg-white p-4"
                     >
                       <div className="flex items-center gap-3">
                         <img
                           src={c.image}
                           alt={c.name}
-                          className="h-12 w-12 rounded-xl border border-cream-200 object-cover bg-cream-50"
+                          className="h-12 w-12 rounded-none border border-[#DDDDDD] object-cover bg-[#F7F7F7]"
                         />
                         <div>
-                          <p className="font-display font-bold text-navy-900">
+                          <p className="font-display font-bold text-[#1C1C1C]">
                             {c.name}
                           </p>
                           <p className="text-xs text-navy-800/60">/{c.slug}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gold-400/60 bg-cream-50 px-3 py-1.5 text-xs font-semibold text-navy-900 transition hover:bg-cream-100">
-                          <ImagePlus className="h-3.5 w-3.5 text-gold-600" />
+                        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gold-400/60 bg-[#F7F7F7] px-3 py-1.5 text-xs font-semibold text-[#1C1C1C] transition hover:bg-[#EFEFEF]">
+                          <ImagePlus className="h-3.5 w-3.5 text-[#C09E5A]" />
                           <span>Change Image</span>
                           <input
                             type="file"
@@ -756,7 +756,7 @@ export default function AdminDashboardPage() {
                         </label>
                         <button
                           onClick={() => handleDeleteCategory(c.id)}
-                          className="rounded-lg border border-cream-200 p-2 text-rose-600 hover:bg-rose-50"
+                          className="rounded-lg border border-[#DDDDDD] p-2 text-rose-600 hover:bg-rose-50"
                           title="Delete Category"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -772,24 +772,24 @@ export default function AdminDashboardPage() {
             {tab === "orders" && (
               <div className="space-y-4">
                 {orders.length === 0 ? (
-                  <div className="rounded-2xl border border-cream-200 bg-white p-10 text-center text-sm text-navy-800/70">
+                  <div className="rounded-none border border-[#DDDDDD] bg-white p-10 text-center text-sm text-navy-800/70">
                     No customer orders placed yet.
                   </div>
                 ) : (
                   orders.map((order) => (
                     <div
                       key={order.id}
-                      className="rounded-2xl border border-cream-200 bg-white p-5 shadow-xs"
+                      className="rounded-none border border-[#DDDDDD] bg-white p-5 shadow-xs"
                     >
-                      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-cream-200 pb-4">
+                      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#DDDDDD] pb-4">
                         <div>
                           <Link
                             href={`/orders/${order.orderNumber}`}
-                            className="font-mono text-sm font-bold text-navy-900 hover:text-gold-600"
+                            className="font-mono text-sm font-bold text-[#1C1C1C] hover:text-[#C09E5A]"
                           >
                             {order.orderNumber}
                           </Link>
-                          <p className="mt-0.5 text-sm font-semibold text-navy-900">
+                          <p className="mt-0.5 text-sm font-semibold text-[#1C1C1C]">
                             {order.customerName} • {order.customerPhone}
                           </p>
                           <p className="text-xs text-navy-800/70">
@@ -806,7 +806,7 @@ export default function AdminDashboardPage() {
                               onClick={() =>
                                 setReceiptPreview(order.paymentScreenshot || null)
                               }
-                              className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-gold-400/60 bg-cream-50 px-2.5 py-1 text-xs font-semibold text-gold-600 transition hover:bg-cream-100"
+                              className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-gold-400/60 bg-[#F7F7F7] px-2.5 py-1 text-xs font-semibold text-[#C09E5A] transition hover:bg-[#EFEFEF]"
                             >
                               View Payment Screenshot
                             </button>
@@ -873,7 +873,7 @@ export default function AdminDashboardPage() {
                             <p className="text-[10px] font-bold uppercase text-navy-800/60">
                               Total
                             </p>
-                            <p className="text-base font-bold text-navy-900">
+                            <p className="text-base font-bold text-[#1C1C1C]">
                               {formatPKR(order.total)}
                             </p>
                           </div>
@@ -884,7 +884,7 @@ export default function AdminDashboardPage() {
                         {order.items.map((item) => (
                           <span
                             key={item.id}
-                            className="rounded-lg bg-cream-50 px-2.5 py-1"
+                            className="rounded-lg bg-[#F7F7F7] px-2.5 py-1"
                           >
                             {item.productName} × {item.quantity}
                           </span>
@@ -902,10 +902,10 @@ export default function AdminDashboardPage() {
                 {payments.map((cfg) => (
                   <div
                     key={cfg.id}
-                    className="space-y-3 rounded-2xl border border-cream-200 bg-white p-6"
+                    className="space-y-3 rounded-none border border-[#DDDDDD] bg-white p-6"
                   >
                     <div className="flex items-center justify-between">
-                      <h3 className="font-display text-lg font-bold text-navy-900">
+                      <h3 className="font-display text-lg font-bold text-[#1C1C1C]">
                         {cfg.method}
                       </h3>
                       <label className="flex items-center gap-2 text-xs font-bold">
@@ -927,7 +927,7 @@ export default function AdminDashboardPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-navy-900">
+                      <label className="block text-xs font-bold text-[#1C1C1C]">
                         Display Label
                       </label>
                       <input
@@ -942,14 +942,14 @@ export default function AdminDashboardPage() {
                             )
                           )
                         }
-                        className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                       />
                     </div>
 
                     {cfg.method !== "COD" && (
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div>
-                          <label className="block text-xs font-bold text-navy-900">
+                          <label className="block text-xs font-bold text-[#1C1C1C]">
                             Bank / Provider Name
                           </label>
                           <input
@@ -964,11 +964,11 @@ export default function AdminDashboardPage() {
                                 )
                               )
                             }
-                            className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                            className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-navy-900">
+                          <label className="block text-xs font-bold text-[#1C1C1C]">
                             Account Title
                           </label>
                           <input
@@ -983,11 +983,11 @@ export default function AdminDashboardPage() {
                                 )
                               )
                             }
-                            className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                            className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-navy-900">
+                          <label className="block text-xs font-bold text-[#1C1C1C]">
                             Account / Wallet #
                           </label>
                           <input
@@ -1002,11 +1002,11 @@ export default function AdminDashboardPage() {
                                 )
                               )
                             }
-                            className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                            className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-navy-900">
+                          <label className="block text-xs font-bold text-[#1C1C1C]">
                             IBAN (if Bank)
                           </label>
                           <input
@@ -1021,14 +1021,14 @@ export default function AdminDashboardPage() {
                                 )
                               )
                             }
-                            className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                            className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                           />
                         </div>
                       </div>
                     )}
 
                     <div>
-                      <label className="block text-xs font-bold text-navy-900">
+                      <label className="block text-xs font-bold text-[#1C1C1C]">
                         Checkout Instructions
                       </label>
                       <textarea
@@ -1043,13 +1043,13 @@ export default function AdminDashboardPage() {
                             )
                           )
                         }
-                        className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                        className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                       />
                     </div>
 
                     <button
                       onClick={() => handleSavePaymentConfig(cfg)}
-                      className="rounded-xl bg-navy-900 px-5 py-2 text-xs font-semibold text-gold-300 transition hover:bg-navy-800"
+                      className="rounded-none bg-[#1C1C1C] px-5 py-2 text-xs font-semibold text-white transition hover:bg-navy-800"
                     >
                       Save {cfg.method}
                     </button>
@@ -1064,14 +1064,14 @@ export default function AdminDashboardPage() {
       {/* Add/Edit Product Modal */}
       {productModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/60 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-cream-200 pb-4">
-              <h2 className="font-display text-xl font-bold text-navy-900">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-none bg-white p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#DDDDDD] pb-4">
+              <h2 className="font-display text-xl font-bold text-[#1C1C1C]">
                 {editingProduct ? "Edit Product" : "Add New Product"}
               </h2>
               <button
                 onClick={() => setProductModalOpen(false)}
-                className="rounded-full p-1 text-navy-800 hover:bg-cream-100"
+                className="rounded-full p-1 text-navy-800 hover:bg-[#EFEFEF]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1080,7 +1080,7 @@ export default function AdminDashboardPage() {
             <form onSubmit={handleSaveProduct} className="mt-5 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-navy-900">
+                  <label className="block text-xs font-bold uppercase text-[#1C1C1C]">
                     Product Name *
                   </label>
                   <input
@@ -1091,11 +1091,11 @@ export default function AdminDashboardPage() {
                       setPName(e.target.value);
                       if (!editingProduct) setPSlug(slugify(e.target.value));
                     }}
-                    className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase text-navy-900">
+                  <label className="block text-xs font-bold uppercase text-[#1C1C1C]">
                     URL Slug *
                   </label>
                   <input
@@ -1103,19 +1103,19 @@ export default function AdminDashboardPage() {
                     required
                     value={pSlug}
                     onChange={(e) => setPSlug(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-navy-900">
+                  <label className="block text-xs font-bold uppercase text-[#1C1C1C]">
                     Category *
                   </label>
                   <select
                     required
                     value={pCategoryId}
                     onChange={(e) => setPCategoryId(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -1126,7 +1126,7 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-navy-900">
+                  <label className="block text-xs font-bold uppercase text-[#1C1C1C]">
                     Badge (optional)
                   </label>
                   <input
@@ -1134,12 +1134,12 @@ export default function AdminDashboardPage() {
                     placeholder="e.g. Bestseller, 100% Organic"
                     value={pBadge}
                     onChange={(e) => setPBadge(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-navy-900">
+                  <label className="block text-xs font-bold uppercase text-[#1C1C1C]">
                     Price (PKR) *
                   </label>
                   <input
@@ -1148,12 +1148,12 @@ export default function AdminDashboardPage() {
                     min={1}
                     value={pPrice}
                     onChange={(e) => setPPrice(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-navy-900">
+                  <label className="block text-xs font-bold uppercase text-[#1C1C1C]">
                     Compare-at Price (PKR)
                   </label>
                   <input
@@ -1161,12 +1161,12 @@ export default function AdminDashboardPage() {
                     min={1}
                     value={pComparePrice}
                     onChange={(e) => setPComparePrice(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-navy-900">
+                  <label className="block text-xs font-bold uppercase text-[#1C1C1C]">
                     Stock Quantity *
                   </label>
                   <input
@@ -1175,12 +1175,12 @@ export default function AdminDashboardPage() {
                     min={0}
                     value={pStock}
                     onChange={(e) => setPStock(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold uppercase text-navy-900">
+                  <label className="block text-xs font-bold uppercase text-[#1C1C1C]">
                     Product Images &amp; Designs * ({pGallery.length || (pImage ? 1 : 0)} uploaded)
                   </label>
                   <p className="mt-0.5 text-[11px] text-navy-700/70">
@@ -1191,12 +1191,12 @@ export default function AdminDashboardPage() {
                       <img
                         src={pImage}
                         alt="Main Preview"
-                        className="h-12 w-12 shrink-0 rounded-xl border-2 border-[#0B1D42] object-cover"
+                        className="h-12 w-12 shrink-0 rounded-none border-2 border-[#0B1D42] object-cover"
                         title="Main thumbnail"
                       />
                     )}
-                    <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gold-400 bg-cream-50 px-4 py-2.5 text-xs font-semibold text-navy-900 transition hover:bg-cream-100">
-                      <ImagePlus className="h-4 w-4 text-gold-600" />
+                    <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-none border-2 border-dashed border-gold-400 bg-[#F7F7F7] px-4 py-2.5 text-xs font-semibold text-[#1C1C1C] transition hover:bg-[#EFEFEF]">
+                      <ImagePlus className="h-4 w-4 text-[#C09E5A]" />
                       <span>
                         {uploadingProductImg
                           ? "Uploading photos..."
@@ -1220,16 +1220,16 @@ export default function AdminDashboardPage() {
 
                   {/* Gallery Thumbnails Grid */}
                   {pGallery.length > 0 && (
-                    <div className="mt-3 flex flex-wrap gap-2.5 rounded-2xl border border-cream-200 bg-cream-50/70 p-3 max-h-48 overflow-y-auto">
+                    <div className="mt-3 flex flex-wrap gap-2.5 rounded-none border border-[#DDDDDD] bg-[#F7F7F7]/70 p-3 max-h-48 overflow-y-auto">
                       {pGallery.map((imgUrl, idx) => {
                         const isMain = pImage === imgUrl;
                         return (
                           <div
                             key={`${imgUrl}-${idx}`}
-                            className={`group relative h-16 w-16 overflow-hidden rounded-xl border-2 transition ${
+                            className={`group relative h-16 w-16 overflow-hidden rounded-none border-2 transition ${
                               isMain
                                 ? "border-[#0B1D42] ring-2 ring-gold-400/60"
-                                : "border-cream-200"
+                                : "border-[#DDDDDD]"
                             }`}
                           >
                             <img
@@ -1270,13 +1270,13 @@ export default function AdminDashboardPage() {
                     value={pImage}
                     onChange={(e) => setPImage(e.target.value)}
                     placeholder="Main image URL / path"
-                    className="mt-2 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-1.5 text-xs"
+                    className="mt-2 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-1.5 text-xs"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-navy-900">
+                <label className="block text-xs font-bold uppercase text-[#1C1C1C]">
                   Short Description *
                 </label>
                 <input
@@ -1284,12 +1284,12 @@ export default function AdminDashboardPage() {
                   required
                   value={pShortDesc}
                   onChange={(e) => setPShortDesc(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-navy-900">
+                <label className="block text-xs font-bold uppercase text-[#1C1C1C]">
                   Full Description *
                 </label>
                 <textarea
@@ -1297,12 +1297,12 @@ export default function AdminDashboardPage() {
                   required
                   value={pDesc}
                   onChange={(e) => setPDesc(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-cream-200 bg-cream-50 px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-none border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-2 text-sm"
                 />
               </div>
 
               <div className="flex items-center gap-6">
-                <label className="flex items-center gap-2 text-xs font-bold text-navy-900">
+                <label className="flex items-center gap-2 text-xs font-bold text-[#1C1C1C]">
                   <input
                     type="checkbox"
                     checked={pFeatured}
@@ -1310,7 +1310,7 @@ export default function AdminDashboardPage() {
                   />
                   Featured on Home Page
                 </label>
-                <label className="flex items-center gap-2 text-xs font-bold text-navy-900">
+                <label className="flex items-center gap-2 text-xs font-bold text-[#1C1C1C]">
                   <input
                     type="checkbox"
                     checked={pActive}
@@ -1324,13 +1324,13 @@ export default function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setProductModalOpen(false)}
-                  className="rounded-xl border border-cream-200 px-5 py-2.5 text-sm font-semibold text-navy-900"
+                  className="rounded-none border border-[#DDDDDD] px-5 py-2.5 text-sm font-semibold text-[#1C1C1C]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-navy-900 px-6 py-2.5 text-sm font-semibold text-gold-300"
+                  className="rounded-none bg-[#1C1C1C] px-6 py-2.5 text-sm font-semibold text-white"
                 >
                   {editingProduct ? "Update Product" : "Create Product"}
                 </button>
@@ -1347,7 +1347,7 @@ export default function AdminDashboardPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-lg rounded-3xl bg-white p-4 shadow-2xl"
+            className="max-w-lg rounded-none bg-white p-4 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between">
               <h3 className="font-display text-lg font-bold text-navy-950">
@@ -1355,7 +1355,7 @@ export default function AdminDashboardPage() {
               </h3>
               <button
                 onClick={() => setReceiptPreview(null)}
-                className="rounded-full p-1 text-navy-700 hover:bg-cream-100"
+                className="rounded-full p-1 text-navy-700 hover:bg-[#EFEFEF]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -1363,7 +1363,7 @@ export default function AdminDashboardPage() {
             <img
               src={receiptPreview}
               alt="Payment Screenshot"
-              className="max-h-[75vh] w-full rounded-2xl object-contain"
+              className="max-h-[75vh] w-full rounded-none object-contain"
             />
           </div>
         </div>

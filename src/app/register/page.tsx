@@ -51,11 +51,11 @@ export default function RegisterPage() {
     <div className="mx-auto flex min-h-[75vh] max-w-md items-center px-4 py-12">
       <div className="w-full rounded-3xl border border-cream-200 bg-white p-8 shadow-xl">
         <div className="text-center">
-          <div className="mx-auto mb-3 h-16 w-16 overflow-hidden rounded-full border-2 border-gold-500">
+          <div className="mx-auto mb-3 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-[#091834] p-2.5 shadow-sm">
             <img
-              src="/images/site-icon.jpg"
-              alt="Saz Enterprises"
-              className="h-full w-full object-cover"
+              src="/images/logo.jpg"
+              alt="Phoenix by Saz Enterprises"
+              className="h-full w-full object-contain"
             />
           </div>
           <h1 className="font-display text-2xl font-bold text-navy-900">

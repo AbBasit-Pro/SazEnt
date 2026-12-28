@@ -2,13 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Heart,
-  ShoppingBag,
-  Star,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Heart, Star } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import { formatPKR } from "@/lib/format";
 
@@ -60,139 +54,140 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   };
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-3xl border border-cream-200/90 bg-white shadow-[0_4px_20px_-6px_rgba(30,41,59,0.06)] transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-400/70 hover:shadow-[0_24px_45px_-12px_rgba(30,41,59,0.12)]">
-      {/* Full-Frame Image Container (no cropping!) */}
-      <div className="relative aspect-square overflow-hidden bg-[#F8F5EE]">
-        <Link href={`/products/${product.slug}`} className="block h-full w-full p-2">
+    <div className="animate-fade-in-scale group flex w-full min-w-0 flex-col overflow-hidden border border-black/15 bg-white transition-all duration-500 hover:-translate-y-1 hover:border-black hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.18)]">
+      {/* Full-Frame Monochrome Image Container */}
+      <div className="relative aspect-square w-full overflow-hidden bg-[#F5F5F5]">
+        <Link
+          href={`/products/${product.slug}`}
+          className="block h-full w-full p-2.5 sm:p-3"
+        >
           <img
             src={currentImage}
             alt={product.name}
-            className="h-full w-full rounded-2xl object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         </Link>
 
-        {/* Subtle Light Badges */}
-        <div className="pointer-events-none absolute left-3.5 top-3.5 flex flex-col gap-1.5">
-          {product.badge && (
-            <span className="rounded-full border border-white/60 bg-white/95 px-3 py-1 text-[11px] font-semibold tracking-wide text-navy-900 shadow-xs backdrop-blur-md">
-              {product.badge}
+        {/* Crisp Black & White Badges (clamped so they never overflow mobile) */}
+        <div className="pointer-events-none absolute left-2.5 top-2.5 flex max-w-[calc(100%-3.5rem)] flex-col gap-1">
+          {discount && (
+            <span className="w-fit bg-black px-2 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase">
+              -{discount}% OFF
             </span>
           )}
-          {discount && (
-            <span className="w-fit rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-xs">
-              -{discount}%
+          {product.badge && (
+            <span className="w-fit max-w-full truncate border border-black bg-white px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] text-black uppercase sm:text-[10px]">
+              {product.badge}
             </span>
           )}
         </div>
 
-        {/* Wishlist */}
+        {/* Wishlist Icon */}
         <button
           type="button"
           onClick={() => toggleWishlist(product.id)}
           aria-label="Toggle wishlist"
-          className={`absolute right-3.5 top-3.5 rounded-full p-2.5 shadow-sm backdrop-blur-md transition-all duration-300 ${
-            isWishlisted
-              ? "bg-rose-500 text-white scale-105"
-              : "bg-white/95 text-navy-800 hover:bg-white hover:text-rose-500"
+          className={`absolute right-2.5 top-2.5 rounded-full bg-white/90 p-1.5 transition hover:scale-110 ${
+            isWishlisted ? "text-black" : "text-black/60 hover:text-black"
           }`}
         >
-          <Heart className={`h-4 w-4 ${isWishlisted ? "fill-current" : ""}`} />
+          <Heart
+            className={`h-4 w-4 ${isWishlisted ? "fill-black" : ""}`}
+            strokeWidth={1.5}
+          />
         </button>
 
-        {/* Prev / Next Design Switcher Arrows */}
+        {/* Design Switcher Arrows */}
         {hasMultiple && (
           <>
             <button
               type="button"
               onClick={prevImg}
               aria-label="Previous design"
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-1.5 text-navy-900 shadow-md transition hover:bg-white"
+              className="absolute left-2 top-1/2 -translate-y-1/2 border border-black/15 bg-white/95 p-1.5 text-black transition hover:bg-black hover:text-white"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
             </button>
             <button
               type="button"
               onClick={nextImg}
               aria-label="Next design"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-1.5 text-navy-900 shadow-md transition hover:bg-white"
+              className="absolute right-2 top-1/2 -translate-y-1/2 border border-black/15 bg-white/95 p-1.5 text-black transition hover:bg-black hover:text-white"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
-            <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-[#0B1D42]/85 px-2.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs">
-              Design {activeIdx + 1} / {images.length}
+            <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 bg-black px-2.5 py-0.5 text-[10px] tracking-[0.14em] text-white uppercase">
+              {activeIdx + 1} / {images.length}
             </span>
           </>
         )}
 
         {product.stock <= 0 && (
-          <div className="absolute inset-0 flex items-center justify-center bg-white/65 backdrop-blur-[2px]">
-            <span className="rounded-full border border-cream-200 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-navy-900 shadow-sm">
-              Out of Stock
+          <div className="absolute inset-0 flex items-center justify-center bg-white/80">
+            <span className="border border-black bg-white px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-black uppercase">
+              Sold Out
             </span>
           </div>
         )}
       </div>
 
-      {/* Inline Scrollable Design Switcher Strip */}
+      {/* Inline Scrollable Design Switcher Strip (constrained width so grid never overflows!) */}
       {hasMultiple && (
-        <div className="flex gap-1.5 overflow-x-auto border-b border-cream-200/70 bg-white px-4 py-2.5">
-          {images.map((img, idx) => (
-            <button
-              key={`${product.id}-thumb-${idx}`}
-              type="button"
-              onClick={() => setActiveIdx(idx)}
-              title={`Design ${idx + 1}`}
-              className={`h-11 w-11 shrink-0 overflow-hidden rounded-lg border-2 transition ${
-                activeIdx === idx
-                  ? "border-[#0B1D42] scale-105 shadow-sm"
-                  : "border-cream-200 opacity-70 hover:opacity-100"
-              }`}
-            >
-              <img
-                src={img}
-                alt={`Design ${idx + 1}`}
-                className="h-full w-full object-cover"
-              />
-            </button>
-          ))}
+        <div className="w-full max-w-full overflow-x-auto border-b border-black/10 bg-white px-3 py-2">
+          <div className="flex w-max gap-1.5">
+            {images.map((img, idx) => (
+              <button
+                key={`${product.id}-thumb-${idx}`}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
+                title={`Design ${idx + 1}`}
+                className={`h-10 w-10 shrink-0 overflow-hidden border transition ${
+                  activeIdx === idx
+                    ? "border-black scale-105"
+                    : "border-black/15 opacity-55 hover:opacity-100"
+                }`}
+              >
+                <img
+                  src={img}
+                  alt={`Design ${idx + 1}`}
+                  className="h-full w-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="font-semibold uppercase tracking-wider text-gold-600">
-            {product.category?.name ?? "Collection"}
-          </span>
-          <span className="inline-flex items-center gap-1 font-medium text-navy-700">
-            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+      {/* Minimal Black & White Product Details */}
+      <div className="flex flex-1 flex-col p-4 text-center sm:p-5">
+        <div className="flex items-center justify-center gap-2 text-[10px] tracking-[0.18em] text-black/55 uppercase">
+          <span className="truncate">{product.category?.name ?? "Collection"}</span>
+          <span>•</span>
+          <span className="inline-flex shrink-0 items-center gap-1 text-black">
+            <Star className="h-3 w-3 fill-black text-black" />
             {product.avgRating ?? 5.0}
-            {product.reviewCount ? ` (${product.reviewCount})` : ""}
           </span>
         </div>
 
         <Link
           href={`/products/${product.slug}`}
-          className="font-display mt-2 text-xl font-bold text-navy-950 transition-colors hover:text-gold-600 line-clamp-1"
+          className="font-display mt-2.5 text-sm leading-snug text-black transition-opacity hover:opacity-65 line-clamp-2"
         >
           {product.name}
         </Link>
 
-        <p className="mt-1.5 text-xs leading-relaxed text-navy-700/80 line-clamp-2">
-          {product.shortDescription}
-        </p>
+        <div className="mt-3 flex flex-wrap items-baseline justify-center gap-2">
+          <span className="text-sm font-bold text-black">
+            {formatPKR(product.price)}
+          </span>
+          {product.compareAtPrice && product.compareAtPrice > product.price && (
+            <span className="text-xs text-black/45 line-through">
+              {formatPKR(product.compareAtPrice)}
+            </span>
+          )}
+        </div>
 
         <div className="mt-auto pt-4">
-          <div className="flex items-baseline gap-2.5">
-            <span className="text-lg font-bold text-navy-950">
-              {formatPKR(product.price)}
-            </span>
-            {product.compareAtPrice && product.compareAtPrice > product.price && (
-              <span className="text-xs text-navy-700/45 line-through">
-                {formatPKR(product.compareAtPrice)}
-              </span>
-            )}
-          </div>
-
           <button
             type="button"
             disabled={product.stock <= 0}
@@ -208,16 +203,13 @@ export function ProductCard({ product }: { product: ProductCardData }) {
                 stock: product.stock,
               })
             }
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-navy-950 px-4 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-gold-600 hover:shadow-md disabled:cursor-not-allowed disabled:bg-navy-900/35"
+            className="btn-animated w-full bg-black px-4 py-3 text-[11px] font-medium tracking-[0.18em] text-white uppercase transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-black/40"
           >
-            <ShoppingBag className="h-4 w-4" />
-            <span>
-              {product.stock <= 0
-                ? "Out of Stock"
-                : hasMultiple
-                  ? `Add Design #${activeIdx + 1} to Cart`
-                  : "Add to Cart"}
-            </span>
+            {product.stock <= 0
+              ? "Sold Out"
+              : hasMultiple
+                ? `Add Design #${activeIdx + 1}`
+                : "Add to Cart"}
           </button>
         </div>
       </div>

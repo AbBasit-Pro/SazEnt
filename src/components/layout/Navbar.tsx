@@ -1,26 +1,53 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  ChevronLeft,
+  ChevronRight,
   Search,
   ShoppingBag,
   User,
-  Heart,
   Menu,
   X,
-  ShieldCheck,
   LogOut,
+  ShieldCheck,
 } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 
+const PROMOS = [
+  {
+    text: "CASH ON DELIVERY IN PAKISTAN — FREE ABOVE PKR 5,000",
+    linkLabel: "SHOP",
+    href: "/shop",
+  },
+  {
+    text: "VINTAGE & PHOENIX ART — 33 CURATED DESIGNS",
+    linkLabel: "VIEW",
+    href: "/shop?category=vintage-art",
+  },
+  {
+    text: "BANK TRANSFER • EASYPAISA • JAZZCASH • COD",
+    linkLabel: "INFO",
+    href: "/shipping-returns",
+  },
+];
+
 export function Navbar() {
-  const { user, logout, cartCount, setCartOpen, wishlistIds } = useStore();
+  const { user, logout, cartCount, setCartOpen } = useStore();
+  const [promoIdx, setPromoIdx] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setPromoIdx((i) => (i + 1) % PROMOS.length);
+    }, 5000);
+    return () => clearInterval(t);
+  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,164 +57,172 @@ export function Navbar() {
     setSearchQuery("");
   };
 
+  const promo = PROMOS[promoIdx];
+
   return (
-    <header className="sticky top-0 z-50 border-b border-cream-200/80 bg-white/85 text-navy-900 backdrop-blur-md transition-all">
-      {/* Subtle Light Announcement Bar */}
-      
+    <header className="sticky top-0 z-50 w-full bg-white">
+      {/* Pure Black Announcement Bar */}
+      <div className="flex w-full items-center justify-between gap-2 bg-black px-2 py-2 text-white sm:px-6 sm:py-2.5">
+        <button
+          type="button"
+          onClick={() =>
+            setPromoIdx((i) => (i - 1 + PROMOS.length) % PROMOS.length)
+          }
+          aria-label="Previous announcement"
+          className="shrink-0 p-1 text-white/70 transition hover:text-white"
+        >
+          <ChevronLeft className="h-3.5 w-3.5" />
+        </button>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
-        <Link href="/" className="group flex items-center gap-3">
-          <div className="relative h-12 w-12 overflow-hidden rounded-xl bg-[#0B1D42] p-0.5 shadow-sm transition-transform duration-300 group-hover:scale-105">
-            <img
-              src="/images/logo.jpg"
-              alt="Phoenix by Saz Enterprises"
-              className="h-full w-full object-contain"
-            />
-          </div>
-          <div className="leading-tight">
-            <span className="font-display block text-lg font-bold tracking-tight text-navy-950 sm:text-xl">
-              Saz Enterprises
-            </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-600">
-              by Phoenix
-            </span>
-          </div>
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-7 text-sm font-medium text-navy-800 md:flex">
-          <Link href="/" className="transition-colors hover:text-gold-600">
-            Home
-          </Link>
-          <Link href="/shop" className="transition-colors hover:text-gold-600">
-            Shop
-          </Link>
+        <p className="min-w-0 truncate text-center text-[9px] tracking-[0.14em] uppercase sm:text-[11px] sm:tracking-[0.18em]">
+          {promo.text}{" "}
           <Link
-            href="/shop?category=oils"
-            className="transition-colors hover:text-gold-600"
+            href={promo.href}
+            className="ml-1.5 font-semibold underline underline-offset-4 transition hover:opacity-70"
           >
-            Oils
+            {promo.linkLabel}
           </Link>
-          <Link
-            href="/shop?category=herbs-vitamins"
-            className="transition-colors hover:text-gold-600"
-          >
-            Herbs &amp; Vitamins
-          </Link>
-          <Link
-            href="/shop?category=vintage-art"
-            className="transition-colors hover:text-gold-600"
-          >
-            Vintage Art
-          </Link>
-          <Link href="/about" className="transition-colors hover:text-gold-600">
-            About
-          </Link>
-          <Link href="/contact" className="transition-colors hover:text-gold-600">
-            Contact
-          </Link>
-        </nav>
+        </p>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
-          <button
-            onClick={() => setSearchOpen((v) => !v)}
-            aria-label="Search products"
-            className="rounded-full p-2 text-navy-800 transition-colors hover:bg-cream-100 hover:text-gold-600"
-          >
-            <Search className="h-4.5 w-4.5" />
-          </button>
+        <button
+          type="button"
+          onClick={() => setPromoIdx((i) => (i + 1) % PROMOS.length)}
+          aria-label="Next announcement"
+          className="shrink-0 p-1 text-white/70 transition hover:text-white"
+        >
+          <ChevronRight className="h-3.5 w-3.5" />
+        </button>
+      </div>
 
-          <Link
-            href="/account?tab=wishlist"
-            aria-label="Wishlist"
-            className="relative hidden rounded-full p-2 text-navy-800 transition-colors hover:bg-cream-100 hover:text-gold-600 sm:inline-flex"
-          >
-            <Heart className="h-4.5 w-4.5" />
-            {wishlistIds.length > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold-500 text-[10px] font-bold text-white">
-                {wishlistIds.length}
-              </span>
-            )}
-          </Link>
-
-          {user ? (
-            <div className="flex items-center gap-1.5">
-              {user.role === "ADMIN" && (
-                <Link
-                  href="/admin"
-                  className="hidden items-center gap-1.5 rounded-full border border-gold-400/50 bg-cream-100 px-3 py-1.5 text-xs font-semibold text-gold-600 transition hover:bg-gold-500 hover:text-white sm:inline-flex"
-                >
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  Admin
-                </Link>
-              )}
-              <Link
-                href="/account"
-                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm font-medium text-navy-800 transition hover:bg-cream-100 hover:text-gold-600"
-              >
-                <User className="h-4 w-4" />
-                <span className="hidden lg:inline">{user.name.split(" ")[0]}</span>
-              </Link>
-              <button
-                onClick={logout}
-                title="Sign Out"
-                className="hidden rounded-full p-2 text-navy-700 transition hover:bg-rose-50 hover:text-rose-600 sm:inline-flex"
-              >
-                <LogOut className="h-4 w-4" />
-              </button>
+      {/* Pure White Sticky Header */}
+      <div className="border-b border-black/15 bg-white">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:h-20 sm:gap-4 sm:px-6 lg:px-8">
+          {/* Circular Full-Visibility Logo */}
+          <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#091834] p-1.5 transition-transform duration-300 hover:scale-105 sm:h-14 sm:w-14 sm:p-2">
+              <img
+                src="/images/logo.jpg"
+                alt="Phoenix by Saz Enterprises"
+                className="h-full w-full object-contain"
+              />
             </div>
-          ) : (
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-1.5 rounded-full border border-cream-200 bg-cream-50 px-3.5 py-1.5 text-xs font-semibold text-navy-900 transition hover:border-gold-400 hover:bg-cream-100 sm:text-sm"
-            >
-              <User className="h-3.5 w-3.5" />
-              <span>Sign In</span>
+            <div className="min-w-0 leading-none">
+              <span className="block truncate text-sm font-semibold tracking-[0.18em] text-black uppercase sm:text-base">
+                Phoenix
+              </span>
+              <span className="mt-1 block truncate text-[8px] tracking-[0.2em] text-black/55 uppercase sm:text-[9px]">
+                Saz Enterprises
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden items-center gap-7 text-[11px] font-medium tracking-[0.18em] text-black uppercase lg:flex">
+            <Link href="/shop" className="border-b border-black pb-0.5 transition hover:opacity-60">
+              Shop All
             </Link>
-          )}
+            <Link href="/shop?category=oils" className="transition hover:opacity-55">
+              Oils
+            </Link>
+            <Link href="/shop?category=herbs-vitamins" className="transition hover:opacity-55">
+              Herbs &amp; Vitamins
+            </Link>
+            <Link href="/shop?category=vintage-art" className="transition hover:opacity-55">
+              Vintage Art
+            </Link>
+            <Link href="/about" className="transition hover:opacity-55">
+              About
+            </Link>
+            <Link href="/contact" className="transition hover:opacity-55">
+              Contact
+            </Link>
+          </nav>
 
-          <button
-            onClick={() => setCartOpen(true)}
-            aria-label="Open Cart"
-            className="relative inline-flex items-center gap-2 rounded-full bg-navy-950 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-800 sm:text-sm"
-          >
-            <ShoppingBag className="h-4 w-4 text-gold-300" />
-            <span className="hidden sm:inline">Cart</span>
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-[11px] font-bold text-white">
-              {cartCount}
-            </span>
-          </button>
+          {/* Right Outline Icons */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+            {user?.role === "ADMIN" && (
+              <Link
+                href="/admin"
+                className="hidden items-center gap-1.5 border border-black px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] text-black uppercase transition hover:bg-black hover:text-white sm:inline-flex"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Admin
+              </Link>
+            )}
 
-          <button
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle Menu"
-            className="rounded-lg p-2 text-navy-900 hover:bg-cream-100 md:hidden"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+            <Link
+              href={user ? "/account" : "/login"}
+              aria-label="Account"
+              className="p-1 text-black transition hover:opacity-55"
+            >
+              <User className="h-5 w-5" strokeWidth={1.5} />
+            </Link>
+
+            {user && (
+              <button
+                type="button"
+                onClick={logout}
+                aria-label="Sign Out"
+                className="hidden p-1 text-black transition hover:opacity-55 sm:inline-flex"
+              >
+                <LogOut className="h-4.5 w-4.5" strokeWidth={1.5} />
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setSearchOpen((v) => !v)}
+              aria-label="Search"
+              className="p-1 text-black transition hover:opacity-55"
+            >
+              <Search className="h-5 w-5" strokeWidth={1.5} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label="Shopping Bag"
+              className="relative p-1 text-black transition hover:opacity-55"
+            >
+              <ShoppingBag className="h-5 w-5" strokeWidth={1.5} />
+              {cartCount > 0 && (
+                <span className="absolute -right-1.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-black px-1 text-[9px] font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Toggle Menu"
+              className="p-1 text-black lg:hidden"
+            >
+              {mobileOpen ? (
+                <X className="h-5 w-5" strokeWidth={1.5} />
+              ) : (
+                <Menu className="h-5 w-5" strokeWidth={1.5} />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Expandable Search Bar */}
+      {/* Minimal Search Bar */}
       {searchOpen && (
-        <div className="border-t border-cream-200 bg-cream-50 px-4 py-3 animate-fade-up">
-          <form
-            onSubmit={handleSearch}
-            className="mx-auto flex max-w-2xl items-center gap-2"
-          >
+        <div className="animate-fade-up border-b border-black/15 bg-white px-3 py-3 sm:px-6">
+          <form onSubmit={handleSearch} className="mx-auto flex max-w-2xl">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Super Oil, Vitamin Herbs, Vintage Paintings..."
+              placeholder="SEARCH OILS, HERBS, VINTAGE ART..."
               autoFocus
-              className="w-full rounded-xl border border-cream-200 bg-white px-4 py-2 text-sm text-navy-900 placeholder:text-navy-700/50 focus:border-gold-500 focus:outline-none"
+              className="min-w-0 flex-1 border border-black/25 bg-white px-3 py-2.5 text-xs tracking-[0.12em] text-black placeholder:text-black/40 focus:border-black focus:outline-none sm:px-4"
             />
             <button
               type="submit"
-              className="rounded-xl bg-navy-950 px-5 py-2 text-sm font-semibold text-white transition hover:bg-navy-800"
+              className="shrink-0 bg-black px-5 py-2.5 text-[11px] font-medium tracking-[0.18em] text-white uppercase transition hover:bg-neutral-800 sm:px-7"
             >
               Search
             </button>
@@ -195,43 +230,51 @@ export function Navbar() {
         </div>
       )}
 
-      {/* Mobile Drawer */}
+      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="border-t border-cream-200 bg-white px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3 text-sm font-medium text-navy-900">
-            <Link href="/" onClick={() => setMobileOpen(false)} className="py-1">
-              Home
+        <div className="animate-fade-up border-b border-black/15 bg-white px-6 py-5 lg:hidden">
+          <div className="flex flex-col gap-4 text-xs font-medium tracking-[0.18em] text-black uppercase">
+            <Link href="/shop" onClick={() => setMobileOpen(false)}>
+              Shop All
             </Link>
-            <Link href="/shop" onClick={() => setMobileOpen(false)} className="py-1">
-              All Products
-            </Link>
-            <Link href="/shop?category=oils" onClick={() => setMobileOpen(false)} className="py-1">
+            <Link href="/shop?category=oils" onClick={() => setMobileOpen(false)}>
               Oils
             </Link>
-            <Link href="/shop?category=herbs-vitamins" onClick={() => setMobileOpen(false)} className="py-1">
+            <Link
+              href="/shop?category=herbs-vitamins"
+              onClick={() => setMobileOpen(false)}
+            >
               Herbs &amp; Vitamins
             </Link>
-            <Link href="/shop?category=vintage-art" onClick={() => setMobileOpen(false)} className="py-1">
+            <Link
+              href="/shop?category=vintage-art"
+              onClick={() => setMobileOpen(false)}
+            >
               Vintage Art
             </Link>
-            <Link href="/about" onClick={() => setMobileOpen(false)} className="py-1">
+            <Link href="/about" onClick={() => setMobileOpen(false)}>
               About Us
             </Link>
-            <Link href="/contact" onClick={() => setMobileOpen(false)} className="py-1">
+            <Link href="/contact" onClick={() => setMobileOpen(false)}>
               Contact
             </Link>
             {user?.role === "ADMIN" && (
-              <Link href="/admin" onClick={() => setMobileOpen(false)} className="py-1 font-semibold text-gold-600">
-                Admin Dashboard
+              <Link
+                href="/admin"
+                onClick={() => setMobileOpen(false)}
+                className="font-bold underline underline-offset-4"
+              >
+                Admin Panel
               </Link>
             )}
             {user && (
               <button
+                type="button"
                 onClick={() => {
                   logout();
                   setMobileOpen(false);
                 }}
-                className="py-1 text-left text-rose-600"
+                className="text-left text-black/60"
               >
                 Sign Out
               </button>
