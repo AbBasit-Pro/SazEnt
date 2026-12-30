@@ -126,27 +126,27 @@ export async function POST(request: Request) {
       },
     });
 
-    await prisma.orderItem.createMany({
-      data: orderItemsData.map((item) => ({
-        ...item,
-        orderId: createdOrder.id,
-      })),
-    });
-
-    const items = await prisma.orderItem.findMany({
-      where: { orderId: createdOrder.id },
-    });
+    const items = [];
+    for (const item of orderItemsData) {
+      const createdItem = await prisma.orderItem.create({
+        data: {
+          ...item,
+          orderId: createdOrder.id,
+        },
+      });
+      items.push(createdItem);
+    }
 
     const order = { ...createdOrder, items };
 
-    await Promise.all(
-      data.items.map((item) =>
-        prisma.product.update({
-          where: { id: item.productId },
-          data: { stock: { decrement: item.quantity } },
-        })
-      )
-    );
+    for (const item of data.items) {
+      const product = productMap.get(item.productId);
+      if (!product) continue;
+      await prisma.product.update({
+        where: { id: item.productId },
+        data: { stock: Math.max(0, product.stock - item.quantity) },
+      });
+    }
 
     // Send order confirmation & tracking emails to info@sazenterprises.com + customer
     await sendNewOrderEmails({
