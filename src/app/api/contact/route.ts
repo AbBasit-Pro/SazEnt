@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { contactSchema } from "@/lib/validations";
+import { sendContactNotificationEmail } from "@/lib/email";
 
 export async function POST(request: Request) {
   try {
@@ -25,6 +26,14 @@ export async function POST(request: Request) {
         subject: parsed.data.subject,
         message: parsed.data.message,
       },
+    });
+
+    await sendContactNotificationEmail({
+      name: message.name,
+      email: message.email,
+      phone: message.phone,
+      subject: message.subject,
+      message: message.message,
     });
 
     return NextResponse.json({ message }, { status: 201 });

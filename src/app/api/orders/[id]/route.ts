@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession, requireAdmin } from "@/lib/auth";
 import { orderUpdateSchema } from "@/lib/validations";
+import { sendOrderStatusUpdateEmail } from "@/lib/email";
 
 export async function GET(
   _request: Request,
@@ -70,6 +71,15 @@ export async function PATCH(
 
     const items = await prisma.orderItem.findMany({
       where: { orderId: updatedOrder.id },
+    });
+
+    await sendOrderStatusUpdateEmail({
+      orderNumber: updatedOrder.orderNumber,
+      customerName: updatedOrder.customerName,
+      customerEmail: updatedOrder.customerEmail,
+      status: updatedOrder.status,
+      paymentStatus: updatedOrder.paymentStatus,
+      total: updatedOrder.total,
     });
 
     return NextResponse.json({ order: { ...updatedOrder, items } });

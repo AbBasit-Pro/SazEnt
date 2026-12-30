@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession, requireAuth } from "@/lib/auth";
 import { checkoutSchema } from "@/lib/validations";
+import { sendNewOrderEmails } from "@/lib/email";
 
 export async function GET() {
   try {
@@ -146,6 +147,26 @@ export async function POST(request: Request) {
         })
       )
     );
+
+    // Send order confirmation & tracking emails to info@sazenterprises.com + customer
+    await sendNewOrderEmails({
+      orderNumber: order.orderNumber,
+      customerName: order.customerName,
+      customerEmail: order.customerEmail,
+      customerPhone: order.customerPhone,
+      shippingAddress: order.shippingAddress,
+      city: order.city,
+      country: order.country,
+      notes: order.notes,
+      paymentMethod: order.paymentMethod,
+      paymentStatus: order.paymentStatus,
+      transactionId: order.transactionId,
+      status: order.status,
+      subtotal: order.subtotal,
+      shippingFee: order.shippingFee,
+      total: order.total,
+      items: order.items,
+    });
 
     return NextResponse.json({ order }, { status: 201 });
   } catch (err) {

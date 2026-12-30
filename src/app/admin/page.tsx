@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
+import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 import {
   formatPKR,
   ORDER_STATUS_STYLES,
@@ -426,13 +427,16 @@ export default function AdminDashboardPage() {
           </h1>
         </div>
 
-        <button
-          onClick={openNewProduct}
-          className="inline-flex items-center gap-2 bg-[#1C1C1C] px-6 py-3 text-[11px] font-medium tracking-[0.18em] text-white uppercase transition hover:bg-[#333333]"
-        >
-          <Plus className="h-4 w-4" strokeWidth={1.5} />
-          <span>Add New Product</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          <InstallAppButton />
+          <button
+            onClick={openNewProduct}
+            className="inline-flex items-center gap-2 bg-[#1C1C1C] px-6 py-3 text-[11px] font-medium tracking-[0.18em] text-white uppercase transition hover:bg-[#333333]"
+          >
+            <Plus className="h-4 w-4" strokeWidth={1.5} />
+            <span>Add New Product</span>
+          </button>
+        </div>
       </div>
 
       {/* KPI Cards */}
