@@ -18,17 +18,17 @@ import { useStore } from "@/components/providers/StoreProvider";
 
 const PROMOS = [
   {
-    text: "CASH ON DELIVERY IN PAKISTAN — FREE ABOVE PKR 5,000",
+    text: "FREE DELIVERY IN PAKISTAN ABOVE PKR 5,000 • EASYPAISA, JAZZCASH & BANK TRANSFER",
     linkLabel: "SHOP",
     href: "/shop",
   },
   {
-    text: "VINTAGE & PHOENIX ART — 33 CURATED DESIGNS",
+    text: "VINTAGE & PHOENIX ART — 21 NEW CURATED DESIGNS",
     linkLabel: "VIEW",
     href: "/shop?category=vintage-art",
   },
   {
-    text: "BANK TRANSFER • EASYPAISA • JAZZCASH • COD",
+    text: "WORLDWIDE SHIPPING VIA BANK TRANSFER",
     linkLabel: "INFO",
     href: "/shipping-returns",
   },
@@ -97,15 +97,13 @@ export function Navbar() {
       {/* Pure White Sticky Header */}
       <div className="border-b border-black/15 bg-white">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:h-20 sm:gap-4 sm:px-6 lg:px-8">
-          {/* Circular Full-Visibility Logo */}
+          {/* Circular PNG Logo (full, zero cropping) */}
           <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#091834] p-1.5 transition-transform duration-300 hover:scale-105 sm:h-14 sm:w-14 sm:p-2">
-              <img
-                src="/images/logo.jpg"
-                alt="Phoenix by Saz Enterprises"
-                className="h-full w-full object-contain"
-              />
-            </div>
+            <img
+              src="/images/logo-round.png"
+              alt="Phoenix by Saz Enterprises"
+              className="h-11 w-11 shrink-0 rounded-full object-contain transition-transform duration-300 hover:scale-105 sm:h-14 sm:w-14"
+            />
             <div className="min-w-0 leading-none">
               <span className="block truncate text-sm font-semibold tracking-[0.18em] text-black uppercase sm:text-base">
                 Phoenix

@@ -23,13 +23,11 @@ export function Footer() {
           {/* Column 1: Contact Us */}
           <div>
             <Link href="/" className="mb-5 inline-block">
-              <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-[#091834] p-3 shadow-sm">
-                <img
-                  src="/images/logo.jpg"
-                  alt="Phoenix by Saz Enterprises"
-                  className="h-full w-full object-contain"
-                />
-              </div>
+              <img
+                src="/images/logo-round.png"
+                alt="Phoenix by Saz Enterprises"
+                className="h-24 w-24 rounded-full object-contain transition-transform duration-300 hover:scale-105"
+              />
             </Link>
             <h4 className="text-[11px] font-medium tracking-[0.18em] text-[#1C1C1C] uppercase">
               Contact Us
@@ -202,7 +200,7 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {["Bank Transfer", "Easypaisa", "JazzCash", "COD"].map((pm) => (
+            {["Bank Transfer", "Easypaisa", "JazzCash"].map((pm) => (
               <span
                 key={pm}
                 className="border border-[#DDDDDD] bg-[#F7F7F7] px-3 py-1 text-[10px] font-semibold tracking-[0.12em] text-[#1C1C1C] uppercase"

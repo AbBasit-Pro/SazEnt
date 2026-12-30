@@ -146,7 +146,7 @@ export function CartDrawer() {
               </span>
             </div>
             <p className="mt-1.5 text-[11px] text-[#1C1C1C]/60">
-              Bank Transfer, Easypaisa, JazzCash &amp; Cash on Delivery.
+              Bank Transfer, Easypaisa &amp; JazzCash accepted.
             </p>
             <Link
               href="/checkout"

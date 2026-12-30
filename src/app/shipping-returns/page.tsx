@@ -7,7 +7,7 @@ export default function ShippingReturnsPage() {
       <div className="mt-6 space-y-5 text-sm leading-relaxed text-navy-800/80">
         <div>
           <h2 className="font-display text-lg font-bold text-navy-900">
-            Pakistan Delivery (Cash on Delivery, Easypaisa, JazzCash, Bank Transfer)
+            Pakistan Delivery (Easypaisa, JazzCash &amp; Bank Transfer)
           </h2>
           <p className="mt-1">
             Orders across Pakistan are dispatched within 24 hours from

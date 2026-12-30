@@ -97,7 +97,7 @@ export default async function HomePage() {
   }
 
   const marqueeText =
-    "PHOENIX BY SAZ ENTERPRISES — PURE HERBAL OILS, 100% ORGANIC VITAMIN HERBS & 33 VINTAGE ART DESIGNS • CASH ON DELIVERY IN PAKISTAN • ";
+    "PHOENIX BY SAZ ENTERPRISES — PURE HERBAL OILS, 100% ORGANIC VITAMIN HERBS & 21 VINTAGE ART DESIGNS • EASYPAISA, JAZZCASH & BANK TRANSFER • ";
 
   return (
     <div className="w-full overflow-x-hidden bg-white text-black">
@@ -207,13 +207,11 @@ export default async function HomePage() {
       <section className="w-full border-b border-black/15 bg-white py-12 sm:py-16">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="flex justify-center lg:col-span-5">
-            <div className="animate-fade-in-scale flex h-56 w-56 items-center justify-center overflow-hidden rounded-full bg-[#091834] p-7 shadow-xl transition-transform duration-500 hover:scale-105 sm:h-72 sm:w-72 sm:p-9">
-              <img
-                src="/images/logo.jpg"
-                alt="Phoenix by Saz Enterprises"
-                className="h-full w-full object-contain"
-              />
-            </div>
+            <img
+              src="/images/logo-round.png"
+              alt="Phoenix by Saz Enterprises"
+              className="animate-fade-in-scale h-56 w-56 rounded-full object-contain drop-shadow-xl transition-transform duration-500 hover:scale-105 sm:h-72 sm:w-72"
+            />
           </div>
           <div className="text-center lg:col-span-7 lg:text-left">
             <p className="text-[10px] tracking-[0.24em] text-black/55 uppercase">
@@ -228,8 +226,11 @@ export default async function HomePage() {
                 Phoenix by Saz Enterprises
               </strong>{" "}
               bridges pure botanical wellness with timeless fine-art heritage.
-              Order effortlessly via Cash on Delivery across Pakistan or
-              worldwide via Bank Transfer, Easypaisa, and JazzCash.
+              Order effortlessly across Pakistan and worldwide via{" "}
+              <strong className="text-black">
+                Easypaisa, JazzCash, and Bank Transfer
+              </strong>
+              .
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3.5 lg:justify-start">
               <Link
@@ -267,7 +268,7 @@ export default async function HomePage() {
               Gujranwala HQ
             </p>
             <p className="mt-1 text-xs text-black/60">
-              COD Pakistan • Worldwide Shipping
+              Pakistan &amp; Worldwide Shipping
             </p>
           </div>
           <div className="flex flex-col items-center transition-transform duration-300 hover:-translate-y-1">

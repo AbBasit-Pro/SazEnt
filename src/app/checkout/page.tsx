@@ -61,13 +61,6 @@ const DEFAULT_PAYMENTS: PaymentConfig[] = [
     instructions:
       "Send via JazzCash to 0332-5148507 and enter your TID below.",
   },
-  {
-    id: "cod",
-    method: "COD",
-    label: "Cash on Delivery (Pakistan Only)",
-    enabled: true,
-    instructions: "Pay cash at your doorstep when your order arrives.",
-  },
 ];
 
 export default function CheckoutPage() {
@@ -85,7 +78,7 @@ export default function CheckoutPage() {
   const [notes, setNotes] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<
     "BANK_TRANSFER" | "EASYPAISA" | "JAZZCASH" | "COD"
-  >("COD");
+  >("EASYPAISA");
   const [transactionId, setTransactionId] = useState("");
   const [paymentScreenshot, setPaymentScreenshot] = useState("");
   const [screenshotName, setScreenshotName] = useState("");
@@ -387,15 +380,14 @@ export default function CheckoutPage() {
               2. Payment Method
             </h2>
             <p className="mt-1 text-xs text-navy-800/70">
-              Choose Bank Transfer, Easypaisa, JazzCash, or Cash on Delivery.
+              Choose Easypaisa, JazzCash, or Bank Transfer.
             </p>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {paymentConfigs
-                .filter((c) => c.enabled)
+                .filter((c) => c.enabled && c.method !== "COD")
                 .map((cfg) => {
-                  const disabledCod =
-                    cfg.method === "COD" && !isPakistan;
+                  const disabledCod = false;
                   const selected = paymentMethod === cfg.method;
                   return (
                     <button

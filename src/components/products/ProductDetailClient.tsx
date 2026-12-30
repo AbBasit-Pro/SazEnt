@@ -421,11 +421,11 @@ export function ProductDetailClient({ product }: ProductDetailProps) {
           <div className="mt-6 grid gap-3 rounded-2xl border border-cream-200 bg-cream-100/70 p-4 text-xs text-navy-800 sm:grid-cols-2">
             <div className="flex items-center gap-2.5">
               <Truck className="h-4 w-4 text-[#0B1D42]" />
-              <span>COD across Pakistan • Worldwide via Bank Transfer</span>
+              <span>Pakistan &amp; Worldwide Delivery via Tracked Courier</span>
             </div>
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="h-4 w-4 text-[#0B1D42]" />
-              <span>Bank Transfer, Easypaisa &amp; JazzCash accepted</span>
+              <span>Easypaisa, JazzCash &amp; Bank Transfer accepted</span>
             </div>
           </div>
         </div>

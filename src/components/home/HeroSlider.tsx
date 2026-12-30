@@ -37,13 +37,13 @@ const SLIDES: Slide[] = [
   },
   {
     id: 3,
-    eyebrow: "CURATED FINE ART • 33 DESIGNS",
+    eyebrow: "CURATED FINE ART • 21 DESIGNS",
     title: "VINTAGE & PHOENIX ART",
     subtitle:
       "Timeless archival paintings designed to elevate living rooms, lounges & executive spaces.",
     ctaLabel: "EXPLORE GALLERY",
     ctaHref: "/shop?category=vintage-art",
-    bgImage: "/images/products/meadow-painting.jpg",
+    bgImage: "/images/paintings/vintage-01.jpg",
   },
 ];
 

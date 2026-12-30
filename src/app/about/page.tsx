@@ -48,9 +48,9 @@ export default function AboutPage() {
             Trusted Payments
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-navy-800/75">
-            Shop effortlessly with <strong>Bank Transfer</strong>,{" "}
-            <strong>Easypaisa</strong>, <strong>JazzCash</strong>, and{" "}
-            <strong>Cash on Delivery</strong> across Pakistan.
+            Shop effortlessly with <strong>Easypaisa</strong>,{" "}
+            <strong>JazzCash</strong>, and <strong>Bank Transfer</strong> across
+            Pakistan and worldwide.
           </p>
         </div>
 
@@ -60,8 +60,8 @@ export default function AboutPage() {
             Pakistan &amp; Worldwide Delivery
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-navy-800/75">
-            Fast doorstep Cash on Delivery across Pakistan and secure
-            international shipping via Bank Transfer.
+            Fast doorstep delivery across Pakistan and secure international
+            shipping via Bank Transfer.
           </p>
         </div>
       </div>
